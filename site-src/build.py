@@ -4,7 +4,7 @@ import ast, hashlib, html
 from pathlib import Path
 S = Path(__file__).parent
 O = S.parent / "site"
-PAGES = [("index", "Accueil"), ("circuit", "Les équipes et le circuit"), ("consignes", "Les consignes"), ("billet", "Un billet à la loupe"),
+PAGES = [("index", "Accueil"), ("circuit", "Les équipes et le circuit"), ("voir", "Voir les agents travailler"), ("consignes", "Les consignes"), ("billet", "Un billet à la loupe"),
          ("incidents", "Ce qui a raté"), ("journal", "Journal"), ("modeles", "Les modèles"), ("protocole", "Protocole"), ("refaire", "Refaire"), ("technique", "Technique"), ("feuille-de-route", "Feuille de route")]
 DESC = "Veiller et contredire : une expérimentation pédagogique de veille par des agents d’IA, avec des modèles servis par ILaaS et Albert. JEDI-OpenLab, Centrale Lille."
 DISPO = S.parent / "dispositif"

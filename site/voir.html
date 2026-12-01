@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Voir les agents travailler · Veiller et contredire</title>
+<meta name="description" content="Veiller et contredire : une expérimentation pédagogique de veille par des agents d’IA, avec des modèles servis par ILaaS et Albert. JEDI-OpenLab, Centrale Lille.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=e33330f896">
+</head>
+<body>
+<nav class="site-nav" aria-label="Sections du site"><div class="in">
+<div class="marque"><a class="portail" href="https://jedi-openlab.github.io/jedi/" title="Portail JEDI-OpenLab"><img src="https://jedi-openlab.github.io/jedi/PIX/jedi-favicon-180-2026.png" alt="JEDI-OpenLab, retour au portail" width="40" height="40"></a>
+<a class="brand" href="index.html">Veiller et contredire</a></div>
+<ul><li><a href="index.html">Accueil</a></li><li><a href="circuit.html">Les équipes et le circuit</a></li><li><a href="voir.html" aria-current=page>Voir les agents travailler</a></li><li><a href="consignes.html">Les consignes</a></li><li><a href="billet.html">Un billet à la loupe</a></li><li><a href="incidents.html">Ce qui a raté</a></li><li><a href="journal.html">Journal</a></li><li><a href="modeles.html">Les modèles</a></li><li><a href="protocole.html">Protocole</a></li><li><a href="refaire.html">Refaire</a></li><li><a href="technique.html">Technique</a></li><li><a href="feuille-de-route.html">Feuille de route</a></li></ul></div></nav>
+<main>
+<section class="band"><div class="wrap"><div class="prose"><h1>Voir les agents travailler</h1><p class="lead">Trois fenêtres sur le bureau : un immeuble en 3D, un tableau de tâches, et une vue en français écrite pour l’expérimentation. Elles ne sont accessibles qu’en interne, avec un mot de passe : voici ce qu’on y voit.</p><p class="small muted">Captures du 1<sup>er</sup> décembre 2026, pendant le passage de 9 h. Ces fenêtres montrent ; elles ne décident de rien et n’agissent pas sur le circuit.</p><p><a class="btn" href="#bureau">Le bureau en 3D</a> <a class="btn" href="#kanban">Le tableau des tâches</a> <a class="btn" href="#direct">PAPN en direct</a></p></div></div></section>
+
+<section class="band alt"><div class="wrap"><div class="prose"><h2 id="bureau">Le bureau en 3D</h2><p>Hermes Virtual Office, un logiciel libre ajouté à Hermes (<a href="technique.html#office">installation</a>), dessine les agents dans un immeuble. Chacun y circule selon son état : à son bureau quand il travaille, à la piscine ou à la cafétéria quand il attend. C’est une mise en scène, pas une mesure : la place d’un personnage ne dit rien de la qualité de son travail.</p></div>
+<figure><a href="assets/captures/bureau-3d.jpg" title="Ouvrir en grand"><img src="assets/captures/bureau-3d.jpg" width="1600" height="759" loading="lazy" alt="Vue 3D d’un immeuble de bureaux vu d’en haut, avec une piscine au centre. Des étiquettes nomment les agents : Velma, Hedwige et Watson à l’étage, Nestor, Alfred et R2-D2 près de la piscine, Moneypenny et Jarvis à la cafétéria."></a><figcaption>Le bureau pendant la deuxième revue de Velma, seule au travail à son poste ; les autres ont fini et attendent. Le « Jarvis » de la cafétéria est l’ancien nom de la cheffe d’équipe, devenue Moneypenny le 24 novembre (<a href="circuit.html#noms">pourquoi</a>) : l’interface le garde de son historique.</figcaption></figure>
+<figure><a href="assets/captures/bureau-3d-dessus.jpg" title="Ouvrir en grand"><img src="assets/captures/bureau-3d-dessus.jpg" width="1600" height="825" loading="lazy" alt="Le même immeuble vu de plus haut, avec la barre de menus de l’interface : Tâche, Salle de réunion, Agent (8), Cron, Tableau, Système, Chat, et les vues 3D, Kanban et Sprite."></a><figcaption>Vu de plus haut. En tête, l’état du bureau (« 8 agent(s), 1 en cours, 98 % terminé ») et les menus : l’interface sait aussi créer des tâches ou des agents, mais nous l’avons mise en lecture seule.</figcaption></figure>
+</div></section>
+
+<section class="band"><div class="wrap"><div class="prose"><h2 id="kanban">Le tableau des tâches</h2><p>Un tableau Kanban range des cartes en colonnes, de gauche à droite, selon leur avancement. Chez nous, chaque carte est une tâche confiée à un agent : « Veille du jour » pour Nestor, « Choix du sujet » pour Moneypenny, « Revue adversariale 2 » pour Velma. <b>Ce ne sont pas les agents qui créent les cartes</b> : c’est le programme du circuit, à chaque étape. L’agent prend sa carte, dépose un fichier dans le dossier du jour, puis marque la carte terminée ; le programme lit le fichier, le contrôle, et crée la carte suivante.</p>
+<p><b>L’interface n’est que partiellement traduite.</b> Elle a été écrite en indonésien, avec de l’anglais par endroits. Nous avons traduit une partie des libellés en français, pas tout. Les colonnes sont restées en indonésien :</p></div>
+<div class="table"><table><thead><tr><th>Colonne</th><th>En français</th><th>Ce que cela veut dire</th></tr></thead><tbody>
+<tr><td>TODO</td><td>À faire</td><td>Carte créée, l’agent ne l’a pas encore prise.</td></tr>
+<tr><td>DIKERJAKAN</td><td>En cours</td><td>L’agent travaille.</td></tr>
+<tr><td>REVIEW</td><td>À relire</td><td>L’agent demande une relecture avant de clore. Notre circuit ne s’en sert pas.</td></tr>
+<tr><td>SELESAI</td><td>Terminé</td><td>L’agent a rendu son travail.</td></tr>
+<tr><td>TERHAMBAT</td><td>Bloqué</td><td>L’agent ne peut pas continuer, ou le programme a arrêté une tâche trop longue.</td></tr>
+<tr><td>ARSIP</td><td>Archivé</td><td>Carte rangée.</td></tr>
+</tbody></table></div>
+<figure><a href="assets/captures/kanban.jpg" title="Ouvrir en grand"><img src="assets/captures/kanban.jpg" width="1600" height="829" loading="lazy" alt="Tableau Kanban à sept colonnes. Une carte « Revue adversariale 2 » attribuée à Velma est en cours ; la colonne Selesai compte 59 cartes, dont Veille du jour, Choix du sujet, Vérification scientifique, Rédaction et Revue adversariale."></a><figcaption>Une carte en cours, la deuxième revue de Velma ; 59 cartes terminées depuis le 24 novembre. En haut de la colonne des tâches terminées, les plus anciennes, avec les noms de l’époque (Jarvis, et Alfred alors contradicteur). Les mentions « échec de lecture de la preuve » et « échec de lecture de la vérification » sont nos traductions : l’interface ne retrouve pas des pièces qu’elle attend sur chaque carte. Nous n’en avons pas encore cherché la raison ; le circuit, lui, lit directement les fichiers des agents.</figcaption></figure>
+</div></section>
+
+<section class="band alt"><div class="wrap"><div class="prose"><h2 id="direct">PAPN en direct</h2><p>Faute d’une interface claire en français, nous avons écrit la nôtre : une page simple, en lecture seule, produite par un petit programme sans IA à partir des fichiers et des journaux du serveur. Elle répond à trois questions : qui travaille en ce moment, avec quel modèle, et que s’est-il passé.</p></div>
+<figure><a href="assets/captures/direct-equipe.jpg" title="Ouvrir en grand"><img src="assets/captures/direct-equipe.jpg" width="1208" height="972" loading="lazy" alt="Page PAPN en direct : voyant vert « Tout va bien », passage en cours depuis 9 h, cartes des agents de l’équipe de veille et de l’équipe administrative avec leur état, leur dernière tâche et le modèle qui a répondu."></a><figcaption>L’état de l’équipe à 10 h 34. Le voyant vert reprend la dernière surveillance quotidienne. Sous chaque agent : sa dernière tâche et <b>le modèle qui a réellement répondu</b>, lu dans les journaux et non dans la configuration, depuis qu’un agent a tourné avec un autre modèle que prévu sans que rien ne le signale (<a href="incidents.html">le modèle fantôme</a>).</figcaption></figure>
+<figure><a href="assets/captures/direct-passage.jpg" title="Ouvrir en grand"><img src="assets/captures/direct-passage.jpg" width="1215" height="880" loading="lazy" alt="Deux colonnes : à gauche, les objections de Velma sur la version 1 du billet, majeures ou mineures, chacune citant une phrase ; à droite, le fil horodaté du passage, de la veille à la deuxième revue."></a><figcaption>À gauche, les objections de Velma sur la première version du billet, chacune avec la phrase visée. À droite, le fil du passage, minute par minute : on y voit le premier brouillon de Watson refusé par le programme parce qu’il dépassait 700 mots.</figcaption></figure>
+<figure><a href="assets/captures/direct-passages.jpg" title="Ouvrir en grand"><img src="assets/captures/direct-passages.jpg" width="1201" height="982" loading="lazy" alt="Les objections de Velma sur la lettre de la semaine, puis le tableau des derniers passages : date, issue (publié, rien publié, en cours), billet ou motif, nombre de versions."></a><figcaption>Les derniers passages. Le 27 novembre, le motif affiché est celui des traces, « Moneypenny n’a rien retenu », alors qu’elle avait choisi un sujet dont elle avait mal recopié l’adresse : une trace peut se tromper (<a href="journal.html#j-2026-11-27">le journal</a>).</figcaption></figure>
+</div></section>
+
+</main>
+<footer class="site-foot"><div class="in">
+<span>JEDI-OpenLab, Centrale Lille. Expérimentation pédagogique, document de travail.</span>
+<span>Voir aussi <a href="https://jedi-openlab.github.io/dire-et-taire/">Dire et taire</a> · <a href="https://jediopenlab.hypotheses.org/">Carnet de recherche</a> · <a href="https://github.com/JEDI-OpenLab/veille-agentique">Documents et code</a></span>
+</div></footer>
+</body>
+</html>

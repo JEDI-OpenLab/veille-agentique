@@ -263,3 +263,5 @@ pre{background:var(--surface);border:1px solid var(--line);border-radius:8px;pad
 .band.alt .consigne{background:var(--bg)}.consigne p,.consigne ul{margin:0}.consigne p+p,.consigne li+li{margin-top:8px}.consigne ul{padding-left:1.1rem}
 .consigne.mission{border-color:var(--amber)}.prose h4{margin:6px 0 0;font-size:.95rem}
 p.prose{display:block}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.wrap>figure{margin-top:28px}
