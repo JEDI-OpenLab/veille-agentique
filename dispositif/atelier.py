@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Atelier hebdomadaire : des billets acceptés à une nouveauté de cours Moodle, pour des enseignants.
+"""Cellule de conception pédagogique, chaque semaine : des billets acceptés à une nouveauté de cours Moodle, pour des enseignants.
 Minerva choisit, Keating écrit la page et le test, Hermione conteste, Q met en page ; le code contrôle,
 écrit les questions au format GIFT, ajoute les sources et prépare le colis. Rien n'est déposé dans Moodle.
 Options : --semaine 2026-S48 (par défaut, la semaine précédente) ; --essai (dossier à part, rien de marqué comme livré)."""
@@ -129,7 +129,7 @@ for n in (1, 2, 3):
     k = tache("keating", f"Page et test, version {n}", "Lis matiere.json : une page et un test pour des enseignants, à partir de ces seules affirmations. " + FORME + suite, "contenu.json", bon_contenu, 20)
     if not k: fin(1, "Échec : Keating n'a pas rendu de contenu valable.")
     (D / f"contenu-v{n}.json").write_text((D / "contenu.json").read_text())
-    v = tache("hermione", f"Contradiction de l'atelier {n}", "Confronte contenu.json à matiere.json, ta seule base factuelle. Désigne chaque cible : B1, B2… pour les blocs, Q1, Q2… pour les questions, ou annonce. JSON : {verdict: \"accepte\"|\"corriger\"|\"rejete\", objections: [{cible, gravite: \"majeure\"|\"mineure\", probleme, correction}]}.", f"revue-{n}.json", bonne_revue, 15)
+    v = tache("hermione", f"Contradiction de la conception {n}", "Confronte contenu.json à matiere.json, ta seule base factuelle. Désigne chaque cible : B1, B2… pour les blocs, Q1, Q2… pour les questions, ou annonce. JSON : {verdict: \"accepte\"|\"corriger\"|\"rejete\", objections: [{cible, gravite: \"majeure\"|\"mineure\", probleme, correction}]}.", f"revue-{n}.json", bonne_revue, 15)
     if not v: fin(1, "Échec : Hermione n'a pas rendu de revue valable.")
     maj = [o for o in v["objections"] if isinstance(o, dict) and "maj" in str(o.get("gravite"))]
     ok = v["verdict"] == "accepte" or (v["verdict"] == "corriger" and not maj); log("Hermione :", v["verdict"], len(maj), "objection(s) majeure(s)")
@@ -162,7 +162,7 @@ def bonne_page(t):
         i = next((k for k in range(min(len(vu), len(attendu))) if vu[k] != attendu[k]), min(len(vu), len(attendu)))
         raise AssertionError(f"le texte diffère du contenu à partir de « {vu[max(0, i - 40):i + 40]} » ; attendu « {attendu[max(0, i - 40):i + 40]} »")
 (D / "modele-bootstrap.html").write_text((L / "atelier-modele.html").read_text())
-page = tache("q", "Mise en page de l'atelier", "Lis contenu.json (seulement les blocs : ni le titre, qui sera le nom de la page dans Moodle, ni l'annonce, ni les questions) et modele-bootstrap.html. Écris le fragment HTML de la page, rien d'autre.", "page.html", bonne_page, 15, lecture=lambda t: re.sub(r"^```\w*\s*|\s*```$", "", t.strip()))
+page = tache("q", "Mise en page du cours", "Lis contenu.json (seulement les blocs : ni le titre, qui sera le nom de la page dans Moodle, ni l'annonce, ni les questions) et modele-bootstrap.html. Écris le fragment HTML de la page, rien d'autre.", "page.html", bonne_page, 15, lecture=lambda t: re.sub(r"^```\w*\s*|\s*```$", "", t.strip()))
 if not page: fin(1, "Échec : Q n'a pas rendu une page conforme.")
 
 # 5. Le code assemble : classes Bootstrap 5 en double, sources, signature, questions GIFT, annonce.
@@ -179,7 +179,7 @@ cites = list(dict.fromkeys(retenues[r]["source"] for q in contenu["questions"] f
 e = lambda t: html.escape(str(t), quote=True)
 sources = "".join(f'<li class="list-group-item px-0"><a href="{e(src[k]["url"])}" target="_blank" rel="noopener noreferrer">{e(src[k]["titre"])}</a></li>' for k in cites if str(src[k].get("url", "")).startswith("http"))
 pied = (f'<div class="card border-0 shadow-sm rounded mb-4"><div class="card-body p-4"><h4 class="text-primary font-weight-bold fw-bold mb-3"><i class="fa fa-book mr-2 me-2" aria-hidden="true"></i>Sources</h4>'
-        f'<ul class="list-group list-group-flush">{sources}</ul><p class="small text-muted mt-3 mb-0"><i class="fa fa-info-circle mr-1 me-1" aria-hidden="true"></i>Préparé par l’atelier du PAPN, une équipe d’agents d’IA : Minerva a choisi, Keating a écrit, Hermione a contesté, Q a mis en page. '
+        f'<ul class="list-group list-group-flush">{sources}</ul><p class="small text-muted mt-3 mb-0"><i class="fa fa-info-circle mr-1 me-1" aria-hidden="true"></i>Préparé par la cellule de conception pédagogique du PAPN, des agents d’IA : Minerva a choisi, Keating a écrit, Hermione a contesté, Q a mis en page. '
         f'Chaque affirmation a été retrouvée mot pour mot dans sa source, à partir des billets de veille de la semaine du {debut:%d/%m/%Y}.</p></div></div>')
 page = re.sub(r"</div>\s*$", pied + "</div>", page.strip(), count=1) if page.strip().endswith("</div>") else page + pied
 (D / "page.html").write_text(page + "\n")
@@ -187,7 +187,7 @@ hasard = random.Random(SEM)  # la bonne réponse ne doit pas se deviner à sa pl
 for q in contenu["questions"]: hasard.shuffle(q["propositions"])
 ecrire("contenu-final.json", contenu)
 def g(t): return re.sub(r"([~=#{}:\\])", r"\\\1", " ".join(str(t).split()))
-gift = f"$CATEGORY: $course$/top/Atelier PAPN/{SEM}\n\n" + "\n".join(
+gift = f"$CATEGORY: $course$/top/Conception PAPN/{SEM}\n\n" + "\n".join(
     f"::{SEM} Q{i}::{g(q['enonce'])} {{\n" + "".join(f"\t{'=' if p['correcte'] else '~'}{g(p['texte'])}#{g(p['retour'])}\n" for p in q["propositions"]) + "}\n"
     for i, q in enumerate(contenu["questions"], 1))
 (D / "questions.gift").write_text(gift)
