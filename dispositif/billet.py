@@ -11,7 +11,9 @@ class Lecteur(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True); self.h1, self.t, self.rub, self.seg, self.liens = "", "", "", [], []; self.pile = []
     def handle_starttag(self, t, a):
-        if t == "a": self.liens.append(dict(a).get("href") or "")
+        d = dict(a)
+        if t == "a": self.liens.append(d.get("href") or "")
+        if t == "meta" and (d.get("name") in ("citation_title", "dc.title") or d.get("property") == "og:title") and d.get("content"): self.meta = getattr(self, "meta", "") or d["content"]
         if t in ("script", "style", "title", "h1", "h2", "h3", "h4", "h5", "summary", "button"): self.pile.append([t, ""])
     def handle_endtag(self, t):
         if self.pile and self.pile[-1][0] == t:
@@ -26,7 +28,7 @@ class Lecteur(HTMLParser):
         self.seg.append((self.rub, d))
 def analyser(brut):
     p = Lecteur(); p.feed(brut); p.close()
-    titre = re.sub(r"^Title:\s*", "", p.h1 or re.split(r"\s+[|–]\s+", p.t)[0]).strip()
+    titre = re.sub(r"^Title:\s*", "", getattr(p, "meta", "") or p.h1 or re.split(r"\s+[|–]\s+", p.t)[0]).strip()
     return {"titre": titre[:220], "segments": p.seg, "liens": p.liens, "texte": norm(" ".join(x for _, x in p.seg))}
 def rubrique(page, extrait):
     """Rubrique de la page où commence l'extrait, ou ''."""

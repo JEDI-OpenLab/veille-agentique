@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Récapitulatif hebdomadaire : Alfred écrit, Velma conteste, Hedwige met en page.
 Options : --glissant (7 derniers jours, aujourd'hui compris) ; --essai (ne publie pas, ne dépose rien)."""
-import fcntl, html, json, re, subprocess, sys, time
+import fcntl, html, json, re, subprocess, sys, time, urllib.parse
 from datetime import date, datetime, timedelta
 from pathlib import Path
 L, ESSAI = Path.home() / "laboratoire-veille", "--essai" in sys.argv
@@ -59,8 +59,9 @@ for d in sorted((L / "dossiers").glob("20*")):
     elif (d / "bilan.txt").exists(): abandons += 1
     for f in lire(d / "fiches.json", []) or []:
         u = str(f.get("url", ""))
-        if re.match(r"https?://", u) and u not in pris and u not in vus:
-            vus.add(u); ressources.append({"id": f"R{len(ressources)+1}", "titre": f.get("titre"), "url": u, "source": f.get("source"), "date": f.get("date"), "resume_non_verifie": f.get("resume")})
+        k = urllib.parse.unquote(u).split("#")[0].rstrip("/").replace("://www.", "://")
+        if re.match(r"https?://", u) and u not in pris and k not in vus:
+            vus.add(k); ressources.append({"id": f"R{len(ressources)+1}", "titre": f.get("titre"), "url": u, "source": f.get("source"), "date": f.get("date"), "resume_non_verifie": f.get("resume")})
 sem = {"du": str(debut), "au": str(fin_s), "billets": billets, "ressources": ressources[:30], "passages_sans_billet": abandons}
 ecrire("semaine.json", sem); log(len(billets), "billet(s),", len(ressources), "ressource(s),", abandons, "sans billet")
 if not billets and not ressources: fin(0, "Rien à raconter cette semaine.")
@@ -73,10 +74,11 @@ def bon_recap(r):
         assert set(t["refs"]) <= ids, f"identifiant inconnu : {set(t['refs']) - ids}"
     assert not re.search(r"https?://|www\.", json.dumps(r, ensure_ascii=False)), "aucun lien dans le texte"
     assert len(" ".join([r["intro"]] + [t["texte"] for t in r["themes"]]).split()) <= 600, "600 mots au plus"
+    n = sum(len(t["refs"]) for t in r["themes"]); assert n <= 12, f"{n} renvois : 12 au plus, choisis les ressources qui comptent"
 def bonne_revue(r): assert r.get("verdict") in ("accepte", "corriger", "rejete") and isinstance(r.get("objections"), list), "verdict et objections attendus"
 suite = ""
 for n in (1, 2, 3):
-    r = tache("alfred", f"Récapitulatif, version {n}", "Lis semaine.json. Le titre ne répète pas les dates, elles figurent déjà en tête. JSON : {titre, intro, themes: [{titre, texte, refs: [identifiants]}]}. 1 à 4 thèmes, 600 mots au plus. Présente les R comme repérés, non vérifiés." + suite, "recap.json", bon_recap)
+    r = tache("alfred", f"Récapitulatif, version {n}", "Lis semaine.json. Le titre ne répète pas les dates, elles figurent déjà en tête. JSON : {titre, intro, themes: [{titre, texte, refs: [identifiants]}]}. 1 à 4 thèmes, 600 mots au plus, 12 renvois au plus : tous les billets, puis seulement les ressources qui comptent. Présente les R comme repérés, non vérifiés." + suite, "recap.json", bon_recap)
     if not r: fin(1, "Échec : Alfred n'a pas rendu un récapitulatif valable.")
     v = tache("velma", f"Revue du récapitulatif {n}", "Confronte recap.json à semaine.json, ta seule base factuelle ici. Les règles de longueur et d'accroche des billets ne s'appliquent pas. JSON : {verdict: \"accepte\"|\"corriger\"|\"rejete\", objections: [{gravite: \"majeure\"|\"mineure\", phrase, probleme, correction}]}.", f"revue-{n}.json", bonne_revue)
     if not v: fin(1, "Échec : Velma n'a pas rendu de revue valable.")

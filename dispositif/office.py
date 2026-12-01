@@ -58,6 +58,8 @@ def ouvrir(url):
     return analyser(b.decode("utf8", "replace")) if b else None
 def cle(u):
     """Adresse comparable : sans ancre ni paramètres de suivi, mais avec ceux qui désignent la page."""
+    m = re.match(r"https?://(?:www\.|export\.)?arxiv\.org/(?:abs|html|pdf)/(\d{4}\.\d{4,5})", u.strip())
+    if m: return "https://arxiv.org/abs/" + m.group(1)  # résumé, texte complet et PDF : un seul article
     b, _, q = u.strip().partition("#")[0].partition("?")
     q = "&".join(sorted(x for x in q.split("&") if x and not re.match(r"(utm_\w+|lang|fbclid|gclid|xtor|at_\w+)(=|$)", x)))
     return (re.sub(r"^https?://(www\.)?", "https://", b).rstrip("/") + ("?" + q if q else ""))
@@ -114,13 +116,19 @@ f = gardees; (D / "ecartees.json").write_text(json.dumps(ecartees, ensure_ascii=
 if ESSAI: fin(0, f"Essai de veille : {len(f)} fiche(s) gardée(s), {len(ecartees)} écartée(s).")
 if not f: fin(0, "Aucune ressource nouvelle.")
 exclues = set()
+def choix_valide(x):
+    """Une adresse absente de fiches.json est refusée avec la liste exacte, pour que Moneypenny recopie au lieu de réécrire."""
+    if not x.get("retenu"): return
+    permis = {cle(y["url"]) for y in f} - exclues; faux = [u for u in x.get("urls", []) if cle(u) not in permis]
+    assert x.get("urls") and not faux, f"adresses absentes de fiches.json : {faux} ; adresses possibles : {sorted(y['url'] for y in f if cle(y['url']) in permis)}"
 for essai_sujet in (1, 2):
     if FORCE: s = {"retenu": True, "angle": "rejeu", "urls": FORCE}
-    else: s = tache("moneypenny", "Choix du sujet", "Lis fiches.json et choisis. Une question unique pour le billet. Une seule ressource suffit le plus souvent : n'en réunis plusieurs que si chacune répond à cette même question ; un thème commun ou un même établissement ne suffit pas. N'affirme aucun lien entre elles. " + (" Déjà jugées inutilisables par R2-D2, à ne pas reprendre : " + ", ".join(sorted(exclues)) + "." if exclues else "") + " JSON : {retenu: bool, angle (la question), urls: [1 à 3 adresses tirées de fiches.json], apport: {adresse: ce qu'elle apporte à la question}, raison}.", "selection.json", 10)
+    else: s = tache("moneypenny", "Choix du sujet", "Lis fiches.json et choisis. Une question unique pour le billet. Une seule ressource suffit le plus souvent : n'en réunis plusieurs que si chacune répond à cette même question ; un thème commun ou un même établissement ne suffit pas. N'affirme aucun lien entre elles. " + (" Déjà jugées inutilisables par R2-D2, à ne pas reprendre : " + ", ".join(sorted(exclues)) + "." if exclues else "") + " JSON : {retenu: bool, angle (la question), urls: [1 à 3 adresses copiées caractère pour caractère depuis fiches.json], apport: {adresse: ce qu'elle apporte à la question}, raison}.", "selection.json", 10, choix_valide)
     urls = [u for u in s.get("urls", []) if cle(u) in {cle(x["url"]) for x in f} - exclues]
     if not REJEU and essai_sujet == 1:
         with open(L / "deja_vu.txt", "a") as o: o.write("".join("\n" + x["url"] for x in f))
-    if not s.get("retenu") or not urls: fin(0, "Moneypenny n'a rien retenu : " + str(s.get("raison")))
+    if not s.get("retenu"): fin(0, "Moneypenny n'a rien retenu : " + str(s.get("raison")))
+    if not urls: fin(1, "Échec : adresses choisies absentes de fiches.json")
     v = tache("r2d2", "Vérification scientifique", "Sources retenues : " + ", ".join(urls) + ". Pour une adresse HAL, lis seulement son champ resume dans recherche.json, n'ouvre pas la page, et note dans methode que seul le résumé a été lu. Juge d'abord chaque source : si c'est une annonce, une promotion, un sommaire ou une page sans contenu à apprendre (une fiche d'inscription à une formation l'est, même si elle énonce de beaux objectifs), déclare-la inutilisable et n'en tire aucune affirmation. JSON : {sources: [{url, nature, utilisable: bool, raison}], affirmations: [{texte, url, extrait}], methode: [{url, type, limites}], ecarte: [{quoi, pourquoi}]}. 4 à 12 affirmations.", "verification.json", 25)
     jug = {cle(x.get("url", "")): x for x in v.get("sources", []) if isinstance(x, dict)}
     hors = [u for u in urls if jug.get(cle(u), {}).get("utilisable") is False or re.search(r"annonce|promotion|événement|evenement|sommaire|inscription|calendrier|description d.une formation|fiche de formation|offre de formation", str(jug.get(cle(u), {}).get("nature", "")), re.I)]
@@ -132,13 +140,16 @@ if not urls: fin(0, "Abandon : R2-D2 juge les sources inutilisables.")
 pages, sources, ids = {}, [], {}
 for u in urls:
     k = cle(u); p = {"titre": next((x["titre"] for x in pub if cle(x["url"]) == k), ""), "segments": [], "liens": [], "texte": resumes_hal[k]} if k in resumes_hal else ouvrir(u)
+    if p and k.startswith("https://arxiv.org/abs/"):
+        q = ouvrir(k.replace("/abs/", "/html/"))  # texte complet, quand arXiv le propose
+        if q: p = {**p, "segments": p["segments"] + q["segments"], "texte": p["texte"] + " " + q["texte"]}
     pages[k] = p or {"titre": "", "segments": [], "liens": [], "texte": ""}; ids[k] = f"S{len(sources) + 1}"
     sources.append({"id": ids[k], "url": u, "titre": pages[k]["titre"] or next((x.get("titre") for x in f if cle(x["url"]) == k), u), "titre_verifie": bool(pages[k]["titre"]), "nature": jug.get(k, {}).get("nature", "")})
 relations = [[ids[a], ids[b]] for a in pages for b in pages if a < b and (relie(pages[a], b, cle) or relie(pages[b], a, cle))]
 ok, ko = [], []
 for a in v.get("affirmations", []):
     k = cle(a.get("url", "")); e = norm(a.get("extrait", ""))
-    if k in pages and len(e.split()) >= 6 and e in pages[k]["texte"]: ok.append({"id": f"A{len(ok) + 1}", "texte": a["texte"], "source": ids[k], "extrait": a["extrait"], "rubrique": rubrique(pages[k], a["extrait"]), "lien": a["url"].split("#")[0] if k in resumes_hal else passage(a["url"], a["extrait"])})
+    if k in pages and len(e.split()) >= 6 and e in pages[k]["texte"]: ok.append({"id": f"A{len(ok) + 1}", "texte": a["texte"], "source": ids[k], "extrait": a["extrait"], "rubrique": rubrique(pages[k], a["extrait"]), "lien": a["url"].split("#")[0] if k in resumes_hal else passage(k if k.startswith("https://arxiv.org/") and "/pdf/" in a["url"] else a["url"], a["extrait"])})
     else: ko.append(a)
 log(len(ok), "extraits retrouvés,", len(ko), "écartés")
 valide = {"angle": s.get("angle"), "sources": sources, "relations": relations, "note_relations": "Paires de sources dont l'une renvoie à l'autre. Toute autre relation entre sources est une invention.", "affirmations": ok, "methode": [m for m in v.get("methode", []) if isinstance(m, dict) and cle(m.get("url", "")) in pages]}
@@ -169,5 +180,6 @@ for n in (1, 2, 3):
 if REJEU: fin(0, f"Essai de rejeu : {verdict} après {n} version(s), rien publié.")
 if verdict != "accepte":
     tache("moneypenny", "Abandon du sujet", "Velma n'a pas accepté le billet. Lis les revues et explique la raison en 5 lignes.", "abandon.md", 10); fin(0, "Sujet abandonné, voir abandon.md.")
-tache("watson", "Publication", f"Exécute une seule fois : python3 {L}/publier.py {D}\nLa commande écrit elle-même publie.json. Ne modifie rien.", "publie.json", 10)
+p = subprocess.run([sys.executable, str(L / "publier.py"), str(D)], capture_output=True, text=True, timeout=120)  # le code publie, aucun agent
+if p.returncode: fin(1, "Échec de publication : " + (p.stderr or p.stdout)[:300])
 fin(0, "Publié : " + (D / "publie.json").read_text().strip())

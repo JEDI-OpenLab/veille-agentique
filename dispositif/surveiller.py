@@ -81,8 +81,26 @@ def sources():
     vide = [n for n, x in (("flux", a), ("HAL et arXiv", h)) if not x]
     note("attention" if vide else "ok", "Sources", "rien reçu de : " + ", ".join(vide) if vide else f"{len(a)} articles, {len(h)} publications")
 
+ATTENDUS = {"moneypenny", "nestor", "r2d2", "watson", "velma", "alfred", "hedwige"}
+INTERDITS = ("terminal", "code_execution", "cronjob", "delegation", "computer_use")
+def perimetre():
+    """Ce que les agents ne doivent pas pouvoir faire, vérifié sur la machine et non dans leurs déclarations."""
+    import sqlite3, hashlib
+    pr = {p.name for p in PROFILS.iterdir() if p.is_dir() and not p.name.startswith(".")}
+    note("ok" if pr == ATTENDUS else "probleme", "Agents", "les 7 attendus" if pr == ATTENDUS else f"inattendus : {sorted(pr - ATTENDUS)}, absents : {sorted(ATTENDUS - pr)}")
+    actives = [f"{j.parent.parent.name} : {x['name']}" for j in list(PROFILS.glob("*/cron/jobs.json")) + [Path.home() / ".hermes/cron/jobs.json"] if j.exists() for x in (lire(j) or {}).get("jobs", []) if x.get("enabled")]
+    note("probleme" if actives else "ok", "Tâches planifiées des agents", " ; ".join(actives) if actives else "aucune active")
+    c = sqlite3.connect(f"file:{Path.home() / '.hermes/kanban.db'}?mode=ro", uri=True); t0 = (MNT - timedelta(days=3)).timestamp()
+    autres = c.execute("select id, created_by, assignee, title from tasks where created_at > ? and coalesce(created_by, '') != 'office'", (t0,)).fetchall()
+    note("probleme" if autres else "ok", "Tâches Kanban", " ; ".join(f"{t[1]} → {t[2]} : {t[3]}" for t in autres)[:280] if autres else "toutes créées par le circuit")
+    sans = [p for p in sorted(ATTENDUS & pr) if not all(f"    - {x}\n" in (PROFILS / p / "config.yaml").read_text() for x in INTERDITS)]
+    note("probleme" if sans else "ok", "Outils des agents", "terminal ou code réactivés pour : " + ", ".join(sans) if sans else "terminal, code, planification et délégation retirés")
+    ref = L / ".empreintes.json"; vu = {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(L.glob("*.py"))} | {f"{p}/SOUL.md": hashlib.sha256((PROFILS / p / "SOUL.md").read_bytes()).hexdigest() for p in sorted(ATTENDUS & pr)}
+    if not ref.exists(): return note("attention", "Scripts et consignes", "pas d'empreinte de référence")
+    diff = [k for k in sorted(set(vu) | set(lire(ref) or {})) if vu.get(k) != (lire(ref) or {}).get(k)]
+    note("probleme" if diff else "ok", "Scripts et consignes", "modifiés depuis la référence : " + ", ".join(diff) if diff else "identiques à la référence")
 def principal():
-    for f in (horaires, services, disque, veille, doublons, lettre, bascules, sources): controle(f)
+    for f in (horaires, services, disque, veille, doublons, lettre, bascules, sources, perimetre): controle(f)
     ordre = ("ok", "attention", "probleme"); niveau = max((p["niveau"] for p in points), key=ordre.index)
     etat = {"quand": MNT.strftime("%Y-%m-%d %H:%M"), "niveau": niveau, "points": sorted(points, key=lambda p: -ordre.index(p["niveau"]))}
     t = L / ".etat.tmp"; t.write_text(json.dumps(etat, ensure_ascii=False, indent=1)); t.rename(L / "etat.json")
