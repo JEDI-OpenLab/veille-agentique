@@ -81,13 +81,13 @@ def sources():
     vide = [n for n, x in (("flux", a), ("HAL et arXiv", h)) if not x]
     note("attention" if vide else "ok", "Sources", "rien reçu de : " + ", ".join(vide) if vide else f"{len(a)} articles, {len(h)} publications")
 
-ATTENDUS = {"moneypenny", "nestor", "r2d2", "watson", "velma", "alfred", "hedwige"}
+ATTENDUS = {"moneypenny", "nestor", "r2d2", "watson", "velma", "alfred", "hedwige", "minerva", "keating", "hermione", "q"}
 INTERDITS = ("terminal", "code_execution", "cronjob", "delegation", "computer_use")
 def perimetre():
     """Ce que les agents ne doivent pas pouvoir faire, vérifié sur la machine et non dans leurs déclarations."""
     import sqlite3, hashlib
     pr = {p.name for p in PROFILS.iterdir() if p.is_dir() and not p.name.startswith(".")}
-    note("ok" if pr == ATTENDUS else "probleme", "Agents", "les 7 attendus" if pr == ATTENDUS else f"inattendus : {sorted(pr - ATTENDUS)}, absents : {sorted(ATTENDUS - pr)}")
+    note("ok" if pr == ATTENDUS else "probleme", "Agents", f"les {len(ATTENDUS)} attendus" if pr == ATTENDUS else f"inattendus : {sorted(pr - ATTENDUS)}, absents : {sorted(ATTENDUS - pr)}")
     actives = [f"{j.parent.parent.name} : {x['name']}" for j in list(PROFILS.glob("*/cron/jobs.json")) + [Path.home() / ".hermes/cron/jobs.json"] if j.exists() for x in (lire(j) or {}).get("jobs", []) if x.get("enabled")]
     note("probleme" if actives else "ok", "Tâches planifiées des agents", " ; ".join(actives) if actives else "aucune active")
     c = sqlite3.connect(f"file:{Path.home() / '.hermes/kanban.db'}?mode=ro", uri=True); t0 = (MNT - timedelta(days=3)).timestamp()

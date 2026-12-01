@@ -9,7 +9,8 @@ PAGES = [("index", "Accueil"), ("circuit", "Les équipes et le circuit"), ("voir
 ANCIENNES = {"refaire": "technique.html#refaire", "protocole": "feuille-de-route.html#protocole"}  # pages fusionnées, adresses gardées
 DESC = "Veiller et contredire : une expérimentation pédagogique de veille par des agents d’IA, avec des modèles servis par ILaaS et Albert. JEDI-OpenLab, Centrale Lille."
 DISPO = S.parent / "dispositif"
-EQUIPE = [("nestor", "Nestor", "Cherche"), ("moneypenny", "Moneypenny", "Choisit"), ("r2d2", "R2-D2", "Vérifie"), ("watson", "Watson", "Écrit"), ("velma", "Velma", "Conteste"), ("alfred", "Alfred", "Résume la semaine"), ("hedwige", "Hedwige", "Met en page le courrier")]
+EQUIPE = [("nestor", "Nestor", "Cherche"), ("moneypenny", "Moneypenny", "Choisit"), ("r2d2", "R2-D2", "Vérifie"), ("watson", "Watson", "Écrit"), ("velma", "Velma", "Conteste"), ("alfred", "Alfred", "Résume la semaine"), ("hedwige", "Hedwige", "Met en page le courrier"),
+          ("minerva", "Minerva", "Choisit pour le cours"), ("keating", "Keating", "Écrit la page et le test"), ("hermione", "Hermione", "Conteste le cours"), ("q", "Q", "Met en page le cours")]
 
 def texte(n):
     """Texte d'un ordre de mission ; les parties calculées apparaissent entre ‹ ›."""
@@ -18,12 +19,12 @@ def texte(n):
     if isinstance(n, ast.FormattedValue): return {"n": "‹n›", "L": "‹dossier commun›", "D": "‹dossier du jour›"}.get(ast.unparse(n.value), "‹valeur›")
     if isinstance(n, ast.BinOp): return texte(n.left) + texte(n.right)
     if isinstance(n, ast.IfExp): return ""
-    if isinstance(n, ast.Name): return {"suite": " ‹à partir de la version 2 : corriger selon la revue précédente, sans ajouter de fait›", "objections": " ‹à partir de la version 2 : corriger selon la revue précédente, en traitant chaque objection majeure›"}.get(n.id, "‹valeur›")
+    if isinstance(n, ast.Name): return {"suite": " ‹à partir de la version 2 : corriger selon la revue précédente, sans ajouter de fait›", "objections": " ‹à partir de la version 2 : corriger selon la revue précédente, en traitant chaque objection majeure›", "FORME": " ‹format attendu : titre, annonce, blocs de texte, questions avec propositions, retours et confusions visées›"}.get(n.id, "‹valeur›")
     return "‹deux sites, à tour de rôle›" if "sites" in ast.unparse(n) else "‹adresses retenues›"
 
 def consignes(page):
     missions = {}
-    noeuds = [n for f in ("office.py", "recap.py") for n in ast.walk(ast.parse((DISPO / f).read_text()))]
+    noeuds = [n for f in ("office.py", "recap.py", "atelier.py") for n in ast.walk(ast.parse((DISPO / f).read_text()))]
     for n in noeuds:
         if isinstance(n, ast.Call) and getattr(n.func, "id", "") == "tache":
             missions.setdefault(n.args[0].value, []).append((n.lineno, texte(n.args[1]), texte(n.args[2])))

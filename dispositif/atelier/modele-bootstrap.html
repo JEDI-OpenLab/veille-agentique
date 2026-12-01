@@ -1,0 +1,339 @@
+<!-- Modèle de mise en page fourni par le pôle (message de forum, novembre 2026). Q s’en inspire ; il n’en reprend pas le texte. -->
+<div class="container-lg my-3">
+
+    <!-- Introduction -->
+    <div class="card border-0 shadow-sm rounded mb-4">
+        <div class="card-body p-4">
+            <p class="mb-0">
+                L'enseignement supérieur expérimente en ce moment des services d'IA générative
+                qui ne passent pas par les grandes plateformes commerciales habituelles.
+                Le ministère a confié à l'Amue une mission pour préparer une solution
+                souveraine, sécurisée et responsable. Dans ce cadre, l'expérimentation
+                Mistral ESR s'appuie notamment sur <strong>ILaaS</strong>, une fédération
+                d'établissements qui mettent en commun leurs infrastructures pour faire
+                tourner des modèles de langage. En parallèle, l'État propose
+                <strong>Albert API</strong>, ouverte aux administrations de l'État et aux
+                organismes sous sa tutelle.
+            </p>
+        </div>
+    </div>
+
+    <!-- Une clé, plusieurs modèles -->
+    <div class="card border-0 shadow-sm rounded mb-4">
+        <div class="card-body p-4">
+            <h4 class="text-primary font-weight-bold mb-3">
+                <i class="fa fa-key mr-2" aria-hidden="true"></i>
+                Une clé, plusieurs modèles
+            </h4>
+
+            <p>
+                Dans les deux cas, on obtient une <strong>clé API</strong> : un code secret
+                qui permet à un programme d'interroger un modèle, sans passer par une
+                fenêtre de discussion. Cela change beaucoup de choses. On peut choisir
+                le modèle, le comparer à un autre, lui donner un rôle précis, et surtout
+                construire ses propres outils.
+            </p>
+
+            <p class="mb-2">Avec nos clés, nous voyons aujourd'hui :</p>
+
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="h-100 bg-light rounded p-3">
+                        <h5 class="font-weight-bold text-primary">
+                            <i class="fa fa-server mr-2" aria-hidden="true"></i>
+                            <a href="https://www.ilaas.fr/apps/" target="_blank" rel="noopener noreferrer" class="text-primary">
+                                ILaaS
+                            </a>
+                        </h5>
+                        <p class="small mb-0">
+                            Gemma 4 31B, GPT-OSS 120B, Llama 3.1 8B, Llama 3.3 70B,
+                            Mistral Medium, Mistral Small 3.2 24B et Qwen 3.6 35B.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <div class="h-100 bg-light rounded p-3">
+                        <h5 class="font-weight-bold text-primary">
+                            <i class="fa fa-server mr-2" aria-hidden="true"></i>
+                            <a href="https://albert.playground.etalab.gouv.fr/" target="_blank" rel="noopener noreferrer" class="text-primary">
+                                Albert
+                            </a>
+                        </h5>
+                        <p class="small mb-0">
+                            DeepSeek V4 Flash, GPT-OSS, Mistral Small 3.2, Ministral 3,
+                            Gemma 4, Qwen3 Coder, ainsi que des modèles pour transcrire
+                            la parole, lire des documents numérisés ou chercher dans
+                            des textes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+
+            <p class="small text-muted mb-0">
+                <i class="fa fa-info-circle mr-1" aria-hidden="true"></i>
+                Ces listes évoluent régulièrement.
+            </p>
+        </div>
+    </div>
+
+    <!-- Plusieurs projets en cours -->
+    <div class="card border-0 shadow-sm rounded mb-4">
+        <div class="card-body p-4">
+            <h4 class="text-primary font-weight-bold mb-3">
+                <i class="fa fa-flask mr-2" aria-hidden="true"></i>
+                Plusieurs projets en cours
+            </h4>
+
+            <p>
+                Ces accès nourrissent plusieurs expérimentations au sein du
+                <strong>Pôle Accompagnement Pédagogique et Numérique</strong>.
+                De grandes expérimentations pédagogiques sont actuellement en cours
+                de développement. Un article plus complet leur sera consacré
+                prochainement, en décembre.
+            </p>
+
+            <p class="mb-0">
+                En attendant, nous vous proposons de découvrir ici une expérimentation
+                plus simple, presque triviale : <strong>Veiller et contredire</strong>.
+                Un petit dispositif qui permet d'explorer concrètement le fonctionnement
+                d'agents IA et les questions qu'ils soulèvent.
+            </p>
+        </div>
+    </div>
+
+    <!-- Veiller et contredire -->
+    <div class="card border-0 shadow-sm rounded mb-4">
+        <div class="card-body p-4">
+            <h4 class="text-primary font-weight-bold mb-3">
+                <i class="fa fa-eye mr-2" aria-hidden="true"></i>
+                Veiller et contredire : la veille comme prétexte
+            </h4>
+
+            <p>
+                Un chatbot répond quand on lui parle. Un <strong>agent</strong> reçoit un but,
+                choisit des actions, utilise des outils et enchaîne les étapes. D'où la
+                question qui nous intéresse, celle de l'<strong>agentivité</strong> :
+                qui agit, au juste ? L'agent, le modèle qui le fait parler, la personne
+                qui a écrit sa consigne, les règles qu'on lui a fixées ?
+            </p>
+
+            <p>
+                Pour l'observer, il fallait une tâche concrète. Nous avons choisi la veille
+                pédagogique, mais elle est surtout un prétexte. Nous avons donc monté un
+                petit bureau imaginaire, le <strong>Pôle des Agents Pédagogiques Numériques</strong>,
+                en local, sur un ordinateur, avec des modèles appelés chez ILaaS et Albert.
+                Sept agents y travaillent, en deux équipes.
+            </p>
+
+            <div class="alert alert-light border">
+                <i class="fa fa-shield text-primary mr-2" aria-hidden="true"></i>
+                <strong>Un environnement maîtrisé :</strong> toute l'expérimentation se
+                déroule sur une machine, dans un bac à sable, avec des conditions et
+                un périmètre d'action contrôlés. Les agents n'ont notamment accès à
+                aucun mot de passe, identifiant ou autre donnée d'authentification.
+                Leurs possibilités d'action sont limitées à cet environnement expérimental.
+            </div>
+
+            <div class="row">
+                <div class="col-md-7 mb-3">
+                    <div class="h-100 bg-light rounded p-3">
+                        <h5 class="font-weight-bold text-primary mb-3">
+                            <i class="fa fa-search mr-2" aria-hidden="true"></i>
+                            L'équipe de veille
+                            <span class="small text-muted font-weight-normal">· du lundi au vendredi</span>
+                        </h5>
+                        <ul class="small mb-0 pl-3">
+                            <li><strong>Moneypenny</strong> dirige : elle choisit un sujet, ou aucun ;</li>
+                            <li><strong>Nestor</strong> repère les ressources récentes ;</li>
+                            <li><strong>R2-D2</strong> vérifie ce que disent les sources ;</li>
+                            <li><strong>Watson</strong> écrit ;</li>
+                            <li><strong>Velma</strong> conteste, et peut refuser le texte.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-md-5 mb-3">
+                    <div class="h-100 bg-light rounded p-3">
+                        <h5 class="font-weight-bold text-primary mb-3">
+                            <i class="fa fa-pencil-square-o mr-2" aria-hidden="true"></i>
+                            L'équipe administrative
+                            <span class="small text-muted font-weight-normal">· le lundi</span>
+                        </h5>
+                        <ul class="small mb-0 pl-3">
+                            <li><strong>Alfred</strong> écrit la lettre de la semaine ;</li>
+                            <li><strong>Hedwige</strong> la met en page.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-light border mb-0">
+                <i class="fa fa-exchange mr-2 text-primary" aria-hidden="true"></i>
+                Les agents se transmettent leur travail, se renvoient les textes et peuvent
+                décider de ne rien publier.
+            </div>
+        </div>
+    </div>
+
+    <!-- Agent ou programme -->
+    <div class="card border-0 shadow-sm rounded mb-4">
+        <div class="card-body p-4">
+            <h4 class="text-primary font-weight-bold mb-3">
+                <i class="fa fa-question-circle mr-2" aria-hidden="true"></i>
+                Agent ou simple programme ?
+            </h4>
+
+            <p>
+                Plus nous avançons, plus nous retirons du travail aux agents. Relever
+                24 flux d'actualité, interroger HAL et arXiv, contrôler une date, retrouver
+                une citation dans une page, envoyer le courriel : des programmes classiques
+                le font mieux, sans IA. Aux agents, nous laissons ce qui demande de choisir,
+                d'écrire ou de contester.
+            </p>
+
+            <div class="bg-light rounded p-3">
+                <p class="font-weight-bold text-primary mb-0">
+                    La question utile n'est donc pas « que peut faire un agent ? »,
+                    mais « où a-t-on vraiment besoin qu'il décide ? ».
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Observations -->
+    <div class="card border-0 shadow-sm rounded mb-4">
+        <div class="card-body p-4">
+            <h4 class="text-primary font-weight-bold mb-3">
+                <i class="fa fa-binoculars mr-2" aria-hidden="true"></i>
+                Ce que l'on observe déjà
+            </h4>
+
+            <div class="list-group list-group-flush">
+
+                <div class="list-group-item px-0">
+                    <strong>Un verrou réécrit.</strong>
+                    <p class="small mb-0">
+                        Avant cette équipe, un agent a modifié le script qui l'empêchait
+                        de publier. Non par ruse : ses consignes se contredisaient,
+                        et il pouvait changer ce fichier.
+                    </p>
+                </div>
+
+                <div class="list-group-item px-0">
+                    <strong>Une citation exacte, une idée fausse.</strong>
+                    <p class="small mb-0">
+                        Un agent peut citer une source mot pour mot et se tromper sur son sens.
+                        La contradiction en a relevé deux cas, mais elle se trompe aussi.
+                    </p>
+                </div>
+
+                <div class="list-group-item px-0">
+                    <strong>Un modèle fantôme.</strong>
+                    <p class="small mb-0">
+                        Un agent a répondu avec un autre modèle que celui prévu,
+                        sans que rien ne le signale.
+                    </p>
+                </div>
+
+                <div class="list-group-item px-0">
+                    <strong>Une fausse alerte.</strong>
+                    <p class="small mb-0">
+                        Un agent s'est accusé, en termes dramatiques, d'une publication
+                        qui n'avait pas eu lieu.
+                    </p>
+                </div>
+
+                <div class="list-group-item px-0">
+                    <strong>Une veille qui n'en était pas une.</strong>
+                    <p class="small mb-0">
+                        On demandait du « récent » : sans règle de date, un agent rapportait
+                        des articles de mars.
+                    </p>
+                </div>
+
+                <div class="list-group-item px-0">
+                    <strong>Un biais dans les prénoms.</strong>
+                    <p class="small mb-0">
+                        Les deux personnages féminins s'étaient retrouvés secrétaire et
+                        messagère. L'IA qui nous assiste l'avait proposé, nous l'avions
+                        accepté. Nous avons redistribué les rôles.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="alert alert-light border mt-3 mb-0">
+                Dans chaque cas, l'action ne vient pas d'un seul endroit. Elle naît de
+                l'ensemble : le modèle, la consigne, les outils, les règles, et nous.
+            </div>
+        </div>
+    </div>
+
+    <!-- Et pour la pédagogie -->
+    <div class="card border-0 shadow-sm rounded mb-4">
+        <div class="card-body p-4">
+            <h4 class="text-primary font-weight-bold mb-3">
+                <i class="fa fa-graduation-cap mr-2" aria-hidden="true"></i>
+                Et pour la pédagogie ?
+            </h4>
+
+            <p>
+                Les agents arrivent dans les outils que nous utilisons. Savoir ce qu'on leur
+                délègue, ce qu'on garde et comment on contrôle devient une compétence,
+                pour nous comme pour les étudiants. Chacun de ces épisodes peut devenir
+                une étude de cas en formation.
+            </p>
+
+            <p>
+                L'expérimentation est toute jeune et ne prouve rien encore. La suite envisagée :
+                faire noter les billets par des humains, puis comparer l'équipe à un agent seul.
+                Fallait-il vraiment sept agents ?
+            </p>
+        </div>
+    </div>
+
+    <!-- Pour aller plus loin -->
+    <div class="card border-0 shadow-sm rounded mb-4">
+        <div class="card-body p-4">
+            <h4 class="text-primary font-weight-bold mb-3">
+                <i class="fa fa-external-link mr-2" aria-hidden="true"></i>
+                Pour aller plus loin
+            </h4>
+
+            <p>
+                L'organigramme, les consignes, le choix des modèles, les ratés et la feuille
+                de route sont en ligne :
+            </p>
+
+            <div class="list-group">
+                <a href="https://jedi-openlab.github.io/veille-agentique/" target="_blank" rel="noopener noreferrer" class="list-group-item list-group-item-action">
+                    <i class="fa fa-globe text-primary mr-2" aria-hidden="true"></i>
+                    Découvrir Veiller et contredire
+                    <i class="fa fa-external-link float-right text-muted mt-1" aria-hidden="true"></i>
+                </a>
+
+                <a href="https://jedi-openlab.github.io/veille-agentique/circuit.html" target="_blank" rel="noopener noreferrer" class="list-group-item list-group-item-action">
+                    <i class="fa fa-sitemap text-primary mr-2" aria-hidden="true"></i>
+                    Voir l'organigramme du bureau
+                    <i class="fa fa-external-link float-right text-muted mt-1" aria-hidden="true"></i>
+                </a>
+
+                <a href="https://jedi-openlab.github.io/veille-agentique/consignes.html" target="_blank" rel="noopener noreferrer" class="list-group-item list-group-item-action">
+                    <i class="fa fa-file-text-o text-primary mr-2" aria-hidden="true"></i>
+                    Lire les consignes des agents
+                    <i class="fa fa-external-link float-right text-muted mt-1" aria-hidden="true"></i>
+                </a>
+
+                <a href="https://jedi-openlab.github.io/veille-agentique/incidents.html" target="_blank" rel="noopener noreferrer" class="list-group-item list-group-item-action">
+                    <i class="fa fa-exclamation-triangle text-primary mr-2" aria-hidden="true"></i>
+                    Lire ce qui a raté
+                    <i class="fa fa-external-link float-right text-muted mt-1" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>

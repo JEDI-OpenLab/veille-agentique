@@ -1,0 +1,10 @@
+[Unit]
+Description=PAPN : atelier, le lundi a 14 h
+
+[Timer]
+OnCalendar=Mon 14:00:00 Europe/Paris
+Persistent=false
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target
