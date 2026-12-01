@@ -5,7 +5,7 @@ from pathlib import Path
 S = Path(__file__).parent
 O = S.parent / "site"
 PAGES = [("index", "Accueil"), ("circuit", "Les équipes et le circuit"), ("consignes", "Les consignes"), ("billet", "Un billet à la loupe"),
-         ("incidents", "Ce qui a raté"), ("modeles", "Les modèles"), ("protocole", "Protocole"), ("refaire", "Refaire"), ("technique", "Technique"), ("feuille-de-route", "Feuille de route")]
+         ("incidents", "Ce qui a raté"), ("journal", "Journal"), ("modeles", "Les modèles"), ("protocole", "Protocole"), ("refaire", "Refaire"), ("technique", "Technique"), ("feuille-de-route", "Feuille de route")]
 DESC = "Veiller et contredire : une expérimentation pédagogique de veille par des agents d’IA, avec des modèles servis par ILaaS et Albert. JEDI-OpenLab, Centrale Lille."
 DISPO = S.parent / "dispositif"
 EQUIPE = [("nestor", "Nestor", "Cherche"), ("moneypenny", "Moneypenny", "Choisit"), ("r2d2", "R2-D2", "Vérifie"), ("watson", "Watson", "Écrit"), ("velma", "Velma", "Conteste"), ("alfred", "Alfred", "Résume la semaine"), ("hedwige", "Hedwige", "Met en page le courrier")]
@@ -38,10 +38,28 @@ def consignes(page):
     sommaire = "".join(f'<a class="btn" href="#{c}">{n}</a>' for c, n, _ in EQUIPE)
     return page.replace("{{COMMUNES}}", regles).replace("{{AGENTS}}", blocs).replace("{{SOMMAIRE}}", sommaire)
 
+def journal(page):
+    """Relevé des passages, tel que passages.py l'a tiré des traces du serveur."""
+    import json, re
+    r, e = json.loads((S / "passages.json").read_text()), html.escape
+    ancres = set(re.findall(r'id="j-([\d-]+)"', page))
+    jour = lambda d: f'<a href="#j-{d}">{int(d[8:])}/{int(d[5:7])}</a>' if d in ancres else f"{int(d[8:])}/{int(d[5:7])}"
+    velma = lambda rv: " → ".join(("accepté" if x["verdict"] == "accepte" else f'{x["majeures"]} maj., {x["infideles"]} inf.') for x in rv) or "–"
+    lignes = "".join(f'<tr><td>{jour(p["date"])}<br><span class="small muted">{p["debut"]}–{p["fin"]}</span></td><td>{"<b>" if p["publie"] else ""}{e(p["resultat"])}{"</b>" if p["publie"] else ""}</td>'
+                     f'<td>{e(" ; ".join(s["titre"] or "?" for s in p["sources"])) or "–"}</td><td>{"{} sur {}".format(p["extraits"][0], sum(p["extraits"])) if p["extraits"] else "–"}</td>'
+                     f'<td>{"{} versions".format(p["versions"]) + (" : " + velma(p["revues"]) if p["revues"] else "") if p["versions"] else "–"}</td><td>{e(" ; ".join(p["bascules"])) or "aucune"}</td></tr>' for p in r["passages"])
+    passages = ('<div class="table"><table><thead><tr><th>Jour</th><th>Résultat</th><th>Sources retenues</th><th>Extraits</th><th>Velma</th><th>Bascule</th></tr></thead><tbody>'
+                + lignes + "</tbody></table></div>")
+    lettres = ('<div class="table"><table><thead><tr><th>Semaine</th><th>Titre</th><th>Résultat</th></tr></thead><tbody>'
+               + "".join(f'<tr><td>{l["semaine"][-3:]}{" (essai)" if l["essai"] else ""}</td><td>{e(l["titre"] or "–")}</td><td>{e(l["bilan"])}</td></tr>' for l in r["lettres"]) + "</tbody></table></div>")
+    d = r["releve"]; releve = f'{int(d[8:10])}/{int(d[5:7])}/{d[:4]} à {d[11:13]} h {d[14:16]}'
+    return page.replace("{{PASSAGES}}", passages).replace("{{LETTRES}}", lettres).replace("{{RELEVE}}", releve)
+
 v = hashlib.sha1((O / "assets/site.css").read_bytes()).hexdigest()[:10]
 for nom, titre in PAGES:
     corps = (S / f"{nom}.html").read_text()
     if nom == "consignes": corps = consignes(corps)
+    if nom == "journal": corps = journal(corps)
     corps = corps.replace("« ", "«\u00a0").replace(" »", "\u00a0»")  # pas de coupure au bord des guillemets
     menu = "".join(f'<li><a href="{n}.html"{" aria-current=page" if n == nom else ""}>{t}</a></li>' for n, t in PAGES)
     t = "Veiller et contredire" if nom == "index" else f"{titre} · Veiller et contredire"

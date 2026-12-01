@@ -1,0 +1,193 @@
+{
+ "releve": "2026-12-01 10:53",
+ "passages": [
+  {
+   "date": "2026-11-24",
+   "debut": "09:11",
+   "fin": "09:34",
+   "fiches": 5,
+   "sujet": "Comment intégrer l'IA générative en pédagogie tout en préservant la pensée critique : de la conception d'agents conversationnels à leur usage raisonné",
+   "sources": [],
+   "extraits": [
+    12,
+    0
+   ],
+   "refus_forme": 0,
+   "versions": 3,
+   "revues": [],
+   "publie": true,
+   "resultat": "Publié : « Concevoir et utiliser des agents conversationnels pédagogiques : entre spécialisation et préservation de la pensée critique »",
+   "bascules": [
+    "r2d2 : qwen-3.8-27b → deepseek-v4-flash-0731"
+   ]
+  },
+  {
+   "date": "2026-11-25",
+   "debut": "09:00",
+   "fin": "09:51",
+   "fiches": 6,
+   "sujet": "Quand les étudiants ingénieurs s'approprient ChatGPT, que leur apporte-t-il réellement pour apprendre — et pourquoi continuent-ils à cacher son usage ?",
+   "sources": [
+    {
+     "titre": "Les usages étudiants de ChatGPT et leur potentiel d’apprentissage : l’exemple d’élèves en formation d’ingénieurs",
+     "nature": "Article de recherche (type ART, déposé le 2026-11-12) publié sur HAL, portant sur les usages étudiants de ChatGPT en formation d’ingénieurs"
+    }
+   ],
+   "extraits": [
+    7,
+    0
+   ],
+   "refus_forme": 1,
+   "versions": 3,
+   "revues": [
+    {
+     "verdict": "corriger",
+     "majeures": 4,
+     "infideles": 9
+    },
+    {
+     "verdict": "corriger",
+     "majeures": 1,
+     "infideles": 2
+    },
+    {
+     "verdict": "accepte",
+     "majeures": 0,
+     "infideles": 0
+    }
+   ],
+   "publie": true,
+   "resultat": "Publié : « ChatGPT en formation d’ingénieurs : autonomie soutenue et usage discret »",
+   "bascules": []
+  },
+  {
+   "date": "2026-11-26",
+   "debut": "09:00",
+   "fin": "10:11",
+   "fiches": 6,
+   "sujet": "Peut-on encore concevoir des épreuves « résistantes à l'IA » — et si les questions soigneusement verrouillées sont résolues par les modèles, qu'est-ce que cela change à la façon dont nous évaluons les apprentissages ?",
+   "sources": [
+    {
+     "titre": "Computer Science > Artificial Intelligence",
+     "nature": "prépublication (article de recherche expérimental, arXiv cs.AI, soumis le 16 novembre 2026)"
+    }
+   ],
+   "extraits": [
+    10,
+    0
+   ],
+   "refus_forme": 0,
+   "versions": 3,
+   "revues": [
+    {
+     "verdict": "corriger",
+     "majeures": 6,
+     "infideles": 7
+    },
+    {
+     "verdict": "corriger",
+     "majeures": 1,
+     "infideles": 2
+    },
+    {
+     "verdict": "accepte",
+     "majeures": 0,
+     "infideles": 0
+    }
+   ],
+   "publie": true,
+   "resultat": "Publié : « Peut-on encore concevoir des épreuves résistantes à l'IA ? »",
+   "bascules": []
+  },
+  {
+   "date": "2026-11-27",
+   "debut": "09:00",
+   "fin": "09:07",
+   "fiches": 7,
+   "sujet": "PISA 2025 : l'écart de performance entre public et privé tient-il à la pédagogie, ou surtout à la composition sociale des élèves ?",
+   "sources": [],
+   "extraits": null,
+   "refus_forme": 0,
+   "versions": 0,
+   "revues": [],
+   "publie": false,
+   "resultat": "Moneypenny n'a rien retenu : Trois billets consécutifs ont porté sur l'IA (pensée critique et agents conversationnels le 24, usage de ChatGPT par les étudiants ingénieurs le 25, épreuves résistantes à l'IA le 26) : cette fiche permet de […]",
+   "bascules": []
+  },
+  {
+   "date": "2026-11-30",
+   "debut": "09:00",
+   "fin": "09:17",
+   "fiches": 8,
+   "sujet": "Quand un avatar piloté par l'IA remplace l'instructeur humain dans un exercice de jeu de rôle technique, que gagne-t-on en formation — et que perd-on ?",
+   "sources": [
+    {
+     "titre": "Computer Science > Artificial Intelligence",
+     "nature": "Prépublication scientifique (arXiv 2611.36007, cs.AI, CC BY 4.0, soumise le 26/11/2026, DTU) : étude comparative quasi-expérimentale avec texte intégral lisible — enquête auprès d'étudiants + résultats d'examen fin de cours"
+    }
+   ],
+   "extraits": [
+    0,
+    12
+   ],
+   "refus_forme": 0,
+   "versions": 0,
+   "revues": [],
+   "publie": false,
+   "resultat": "Abandon : 0 affirmation(s) vérifiée(s), il en faut 3.",
+   "bascules": []
+  },
+  {
+   "date": "2026-12-01",
+   "debut": "09:00",
+   "fin": "10:42",
+   "fiches": 6,
+   "sujet": "Pourquoi tant d'élèves se détournent-ils des mathématiques, et comment repenser les pratiques pédagogiques pour leur redonner le plaisir de raisonner ?",
+   "sources": [
+    {
+     "titre": "Maths : repenser certaines pratiques pédagogiques",
+     "nature": "Entretien (rubrique « L'Expresso » du Café pédagogique), propos recueillis par Julien Cabioch, publié le 1er décembre 2026, 4 448 mots"
+    }
+   ],
+   "extraits": [
+    12,
+    0
+   ],
+   "refus_forme": 1,
+   "versions": 2,
+   "revues": [
+    {
+     "verdict": "corriger",
+     "majeures": 8,
+     "infideles": 4
+    },
+    {
+     "verdict": "accepte",
+     "majeures": 0,
+     "infideles": 0
+    }
+   ],
+   "publie": true,
+   "resultat": "Publié : « Repenser les pratiques pédagogiques en mathématiques : du sens avant le formalisme »",
+   "bascules": []
+  }
+ ],
+ "lettres": [
+  {
+   "semaine": "2026-S47",
+   "essai": true,
+   "titre": "Semaine du 18 au 24 novembre 2026 : concevoir des agents pédagogiques sans y perdre la pensée critique",
+   "publie": false,
+   "versions": 1,
+   "bilan": "Essai terminé : rien publié, rien déposé"
+  },
+  {
+   "semaine": "2026-S48",
+   "essai": false,
+   "titre": "L’IA en éducation : concevoir, évaluer et garder le raisonnement",
+   "publie": true,
+   "versions": 1,
+   "bilan": "Publié"
+  }
+ ]
+}
