@@ -4,8 +4,9 @@ import ast, hashlib, html
 from pathlib import Path
 S = Path(__file__).parent
 O = S.parent / "site"
-PAGES = [("index", "Accueil"), ("circuit", "Les équipes et le circuit"), ("voir", "Voir les agents travailler"), ("consignes", "Les consignes"), ("billet", "Un billet à la loupe"),
-         ("incidents", "Ce qui a raté"), ("journal", "Journal"), ("modeles", "Les modèles"), ("protocole", "Protocole"), ("refaire", "Refaire"), ("technique", "Technique"), ("feuille-de-route", "Feuille de route")]
+PAGES = [("index", "Accueil"), ("circuit", "Les équipes et le circuit"), ("voir", "Voir les agents travailler"), ("consignes", "Les consignes"), ("modeles", "Les modèles"),
+         ("journal", "Journal"), ("incidents", "Ce qui a raté"), ("billet", "Un billet à la loupe"), ("technique", "Technique"), ("feuille-de-route", "Feuille de route")]
+ANCIENNES = {"refaire": "technique.html#refaire", "protocole": "feuille-de-route.html#protocole"}  # pages fusionnées, adresses gardées
 DESC = "Veiller et contredire : une expérimentation pédagogique de veille par des agents d’IA, avec des modèles servis par ILaaS et Albert. JEDI-OpenLab, Centrale Lille."
 DISPO = S.parent / "dispositif"
 EQUIPE = [("nestor", "Nestor", "Cherche"), ("moneypenny", "Moneypenny", "Choisit"), ("r2d2", "R2-D2", "Vérifie"), ("watson", "Watson", "Écrit"), ("velma", "Velma", "Conteste"), ("alfred", "Alfred", "Résume la semaine"), ("hedwige", "Hedwige", "Met en page le courrier")]
@@ -91,4 +92,6 @@ for nom, titre in PAGES:
 </body>
 </html>
 ''')
+for nom, cible in ANCIENNES.items():
+    (O / f"{nom}.html").write_text(f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={cible}"><link rel="canonical" href="{cible}"><title>Page déplacée</title></head><body><p>Cette page a été déplacée : <a href="{cible}">{cible}</a>.</p></body></html>\n')
 print(len(PAGES), "pages")
