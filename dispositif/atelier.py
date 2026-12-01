@@ -82,14 +82,16 @@ def bon_choix(x):
     if not x["retenu"]: return
     assert isinstance(x.get("titre"), str) and isinstance(x.get("objectif"), str), "titre et objectif attendus"
     faux = [i for i in x.get("affirmations", []) if i not in aff]
-    assert not faux, f"identifiants inconnus : {faux} ; identifiants possibles : {sorted(aff)}"
+    assert not faux, f"identifiants inconnus : {faux[:3]} ; copie seulement l'identifiant, par exemple {next(iter(aff))}, parmi : {sorted(aff)}"
+    assert len({i.split("-")[0] for i in x["affirmations"]}) == 1, "une idée vient d'un seul billet : ne réunis pas deux billets, même voisins"
     assert 5 <= len(set(x["affirmations"])) <= 15, "5 à 15 affirmations : le résultat principal, ce qui le fonde, ses limites"
-    rp = x.get("resultats_principaux") or {}
-    assert set(rp) == {b["id"] for b in billets if any(k.startswith(b["id"] + "-") for k in aff)}, "resultats_principaux : un identifiant d'affirmation pour chaque billet qui en a"
+    attendus = sorted(b["id"] for b in billets if any(k.startswith(b["id"] + "-") for k in aff))
+    rp = {k: v for k, v in (x.get("resultats_principaux") or {}).items() if k in attendus}  # un billet sans affirmation est ignoré
+    assert sorted(rp) == attendus, f"resultats_principaux : une entrée pour chacun de ces billets : {attendus} (reçu : {sorted(rp)})"
     assert all(v in aff and v.startswith(k + "-") for k, v in rp.items()), "resultats_principaux : l'affirmation doit appartenir à son billet"
     pris = {i.split("-")[0] for i in x["affirmations"]}
     assert all(rp[b] in x["affirmations"] for b in pris if b in rp), "le résultat principal de chaque billet utilisé doit faire partie des affirmations retenues"
-c = tache("minerva", "Choix de la semaine", "Lis semaine.json. Pour chaque billet, désigne d'abord l'affirmation qui porte son résultat principal, ce qu'un enseignant devrait en retenir. Puis choisis une idée pour le cours des enseignants, ou rien. JSON : {resultats_principaux: {identifiant du billet: identifiant d'affirmation}, retenu: bool, titre, objectif (ce qu'un enseignant saura ou pourra faire après), affirmations: [identifiants copiés depuis semaine.json, 5 à 15, dont le résultat principal de chaque billet utilisé], raison}.", "choix.json", bon_choix, 10)
+c = tache("minerva", "Choix de la semaine", "Lis semaine.json. Pour chaque billet, désigne d'abord l'affirmation qui porte son résultat principal, ce qu'un enseignant devrait en retenir. Puis choisis une idée pour le cours des enseignants, ou rien. JSON : {resultats_principaux: {identifiant du billet: identifiant d'affirmation}, retenu: bool, titre, objectif (ce qu'un enseignant saura ou pourra faire après), affirmations: [identifiants copiés depuis semaine.json, 5 à 15, toutes du même billet, dont son résultat principal], raison}.", "choix.json", bon_choix, 10)
 if not c: fin(1, "Échec : Minerva n'a pas rendu de choix valable.")
 if not c["retenu"]: fin(0, "Minerva n'a rien retenu : " + str(c.get("raison")))
 retenues = {k: aff[k] for k in dict.fromkeys(c["affirmations"])}
