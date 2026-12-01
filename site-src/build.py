@@ -55,7 +55,69 @@ def journal(page):
     lettres = ('<div class="table"><table><thead><tr><th>Semaine</th><th>Titre</th><th>Résultat</th></tr></thead><tbody>'
                + "".join(f'<tr><td>{l["semaine"][-3:]}{" (essai)" if l["essai"] else ""}</td><td>{e(l["titre"] or "–")}</td><td>{e(l["bilan"])}</td></tr>' for l in r["lettres"]) + "</tbody></table></div>")
     d = r["releve"]; releve = f'{int(d[8:10])}/{int(d[5:7])}/{d[:4]} à {d[11:13]} h {d[14:16]}'
-    return page.replace("{{PASSAGES}}", passages).replace("{{LETTRES}}", lettres).replace("{{RELEVE}}", releve)
+    return page.replace("{{PASSAGES}}", passages).replace("{{LETTRES}}", lettres).replace("{{RELEVE}}", releve).replace("{{CARNET}}", carnet())
+
+MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+CELLULES = {"veille": "Veille", "administrative": "Administrative", "conception": "Conception pédagogique"}
+NATURES = ["incident", "correctif", "modèle", "essai", "passage", "décision", "contrôle"]
+def carnet():
+    """Les entrées du carnet de labo, du plus récent au plus ancien, avec recherche et étiquettes."""
+    import json, re, unicodedata
+    E = sorted(json.loads((S / "carnet.json").read_text()), key=lambda x: (x["date"], x["ordre"]), reverse=True)
+    sans = lambda s: unicodedata.normalize("NFD", re.sub(r"<[^>]+>", " ", s)).encode("ascii", "ignore").decode().lower()
+    jour = lambda d: f'{int(d[8:])}{"<sup>er</sup>" if d[8:] == "01" else ""} {MOIS[int(d[5:7]) - 1]} {d[:4]}'
+    def puce(c, n): return f'<span class="puce {c}">{n}</span>'
+    corps, mois_vus, sommaire = "", [], ""
+    for e in E:
+        m = e["date"][:7]
+        if m not in mois_vus:
+            mois_vus.append(m); nom = f'{MOIS[int(m[5:]) - 1].capitalize()} {m[:4]}'
+            corps += f'<h3 class="carnet-mois-titre" id="m-{m}">{nom}</h3>'; sommaire += f'<a href="#m-{m}">{nom}</a>'
+        tags = [f"cellule-{c}" for c in e["cellules"]] + [f"nature-{n}" for n in e["natures"]]
+        puces = "".join(puce("cellule", CELLULES[c]) for c in e["cellules"]) + "".join(puce("nature", n) for n in e["natures"])
+        dl = "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in e["sections"])
+        texte = sans(" ".join([e["titre"], e["resume"]] + [b for _, b in e["sections"]] + e["preuves"]))
+        rect = "".join(f'<div class="rectificatif"><b>Rectificatif du {jour(x["date"])}</b> : {x["texte"]}</div>' for x in e.get("rectificatifs", []))
+        corps += (f'<details class="entree" id="{e["id"]}" data-tags="{" ".join(tags)}" data-texte="{html.escape(texte, quote=True)}"><summary>'
+                  f'<span class="entree-date">{jour(e["date"])}</span><span class="entree-titre">{e["titre"]}</span><span class="entree-puces">{puces}</span>'
+                  f'<span class="entree-resume">{e["resume"]}</span></summary><dl>{dl}</dl>{rect}'
+                  f'<p class="entree-pied small muted">Preuves : {html.escape(" ; ".join(e["preuves"])) or "–"} · <a href="#{e["id"]}">lien permanent</a></p></details>')
+    filtres = "".join(f'<button type="button" class="filtre" data-tag="cellule-{k}" aria-pressed="false">{v}</button>' for k, v in CELLULES.items()) + \
+              "".join(f'<button type="button" class="filtre" data-tag="nature-{n}" aria-pressed="false">{n}</button>' for n in NATURES)
+    der = E[0]
+    return f'''<div class="carnet"><div class="carnet-etat"><b>Dernière entrée</b> · {jour(der["date"])} · <a href="#{der["id"]}">{der["titre"]}</a></div>
+<div class="carnet-outils"><label class="visually-hidden" for="carnet-q">Rechercher dans le carnet</label><input id="carnet-q" type="search" placeholder="Rechercher : Minerva, arXiv, Albert…" autocomplete="off">
+<div class="carnet-filtres" role="group" aria-label="Filtrer par étiquette">{filtres}</div><p class="small muted carnet-compte" aria-live="polite"></p></div>
+<div class="carnet-corps"><nav class="carnet-sommaire small" aria-label="Mois">{sommaire}<a href="#passages">Passages</a><a href="#modeles">Modèles</a></nav><div class="carnet-liste">{corps}<p class="carnet-vide muted" hidden>Aucune entrée ne correspond.</p></div></div></div>
+<script>
+(function () {{
+  var q = document.getElementById("carnet-q"), boutons = [].slice.call(document.querySelectorAll(".filtre")),
+      entrees = [].slice.call(document.querySelectorAll(".entree")), compte = document.querySelector(".carnet-compte"), vide = document.querySelector(".carnet-vide");
+  function sans(s) {{ return s.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase(); }}
+  function filtrer() {{
+    var mots = sans(q.value).split(/\\s+/).filter(Boolean), tags = boutons.filter(function (b) {{ return b.getAttribute("aria-pressed") === "true"; }}).map(function (b) {{ return b.dataset.tag; }}), n = 0;
+    entrees.forEach(function (e) {{
+      var t = e.dataset.texte, et = e.dataset.tags.split(" "),
+          ok = mots.every(function (m) {{ return t.indexOf(m) >= 0; }}) && tags.every(function (g) {{ return et.indexOf(g) >= 0; }});
+      e.hidden = !ok; if (ok) n++;
+      if (ok && mots.length) e.open = true;
+    }});
+    document.querySelectorAll(".carnet-mois-titre").forEach(function (h) {{
+      var s = h.nextElementSibling, vis = false;
+      while (s && s.classList.contains("entree")) {{ if (!s.hidden) vis = true; s = s.nextElementSibling; }}
+      h.hidden = !vis;
+    }});
+    compte.textContent = (mots.length || tags.length) ? n + " entrée" + (n > 1 ? "s" : "") + " sur " + entrees.length : entrees.length + " entrées";
+    vide.hidden = n > 0;
+  }}
+  q.addEventListener("input", filtrer);
+  boutons.forEach(function (b) {{ b.addEventListener("click", function () {{ b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); filtrer(); }}); }});
+  function ouvrir() {{ var e = location.hash && document.getElementById(location.hash.slice(1)); if (e && e.tagName === "DETAILS") {{ e.open = true; e.scrollIntoView(); }} }}
+  window.addEventListener("hashchange", ouvrir);
+  if (location.hash) ouvrir(); else if (entrees[0]) entrees[0].open = true;
+  filtrer();
+}})();
+</script>'''
 
 v = hashlib.sha1((O / "assets/site.css").read_bytes()).hexdigest()[:10]
 for nom, titre in PAGES:
