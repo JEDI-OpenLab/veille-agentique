@@ -626,5 +626,38 @@
    "systemctl --user list-timers : papn-atelier, papn-livraison-b ; papn-depot (système)"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-02-vocabulaire",
+  "date": "2026-12-02",
+  "ordre": 7,
+  "titre": "Nommer juste : harnais et MCP",
+  "cellules": [
+   "veille",
+   "administrative",
+   "conception"
+  ],
+  "natures": [
+   "documentation"
+  ],
+  "resume": "Le site emploie désormais le vocabulaire du domaine : modèle, agent, consigne, outil, MCP, harnais, banc d’essai, avec deux schémas.",
+  "sections": [
+   [
+    "Ce qu’on constate",
+    "Le site décrivait le harnais sans jamais le nommer, et ne mentionnait le MCP qu’une fois, sans l’expliquer. Or ce que l’expérimentation étudie, c’est surtout le harnais : ce qui entoure les modèles pour en faire des agents utiles et sûrs."
+   ],
+   [
+    "Ce qu’on change",
+    "Une section « Le vocabulaire » dans la page du circuit : le harnais en deux couches (Hermes Agent, puis notre code), le MCP comme prise standard pour brancher un outil (un seul chez nous, l’outil Moodle de Passepartout), un schéma pour chacun, et un tableau des termes avec ce qu’ils désignent chez nous. L’accueil et la page technique emploient ces mots et y renvoient. Le tableau « Qui contrôle qui » intègre les nouveaux contrôles des tests et la vérification des envois de Passepartout."
+   ],
+   [
+    "Reste ouvert",
+    "Le banc d’essai (ou harnais d’évaluation) n’existe pas encore : c’est l’étape « Mesurer » de la feuille de route."
+   ]
+  ],
+  "preuves": [
+   "page « Les cellules et le circuit », section #harnais"
+  ],
+  "rectificatifs": []
  }
 ]

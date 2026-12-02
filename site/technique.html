@@ -26,7 +26,7 @@
 <tr><td>Ghost</td><td>Reçoit les billets</td><td>Non, un fichier peut suffire</td></tr></tbody></table></div></div></section>
 
 <section class="band alt" id="hermes"><div class="wrap"><div class="prose"><h2>Hermes Agent</h2>
-<p>Sur Linux, macOS ou WSL2, la documentation propose un installateur. Comme tout script téléchargé, mieux vaut le lire avant de l’exécuter.</p>
+<p>Hermes Agent est le <a href="circuit.html#harnais">harnais</a> de base : il donne à chaque agent sa consigne, ses outils et son modèle, lui confie ses tâches et bascule sur un modèle de secours en cas de panne. Tout ce que le PAPN contrôle, publie ou dépose est écrit par-dessus, dans notre propre code.</p><p>Sur Linux, macOS ou WSL2, la documentation propose un installateur. Comme tout script téléchargé, mieux vaut le lire avant de l’exécuter.</p>
 <pre><code>curl -fsSL https://hermes-agent.nousresearch.com/install.sh -o install.sh
 less install.sh
 bash install.sh</code></pre>
@@ -125,7 +125,7 @@ systemctl --user enable --now office-veille.timer</code></pre>
 <h3>Où vont les jetons</h3>
 <p>Ils ne passent ni par le dépôt, ni par une conversation avec une IA : un programme d’installation (<code>dispositif/moodle/installer.sh</code>) les fait saisir au clavier, sans les afficher, puis les teste.</p>
 <ul><li><b>Bras A, le script</b> : jeton dans <code>/etc/papn-moodle/</code>, lisible seulement par un compte système à part, <code>papn-moodle</code>, qui lit la boîte aux lettres des colis et poste dans le forum A.</li>
-<li><b>Bras B, Passepartout</b> : jeton détenu par son outil, un petit serveur MCP sans dépendance (<code>passepartout_outil.py</code>) qui n’accepte de poster que dans le forum B et note chaque appel. Limite connue : ce fichier est lisible par le compte des agents ; sans outil pour faire des appels web libres, un agent ne peut pas s’en servir, mais ce n’est pas une barrière.</li></ul>
+<li><b>Bras B, Passepartout</b> : jeton détenu par son outil, un petit serveur <a href="circuit.html#mcp">MCP</a> sans dépendance (<code>passepartout_outil.py</code>) qui n’accepte de poster que dans le forum B et note chaque appel. Limite connue : ce fichier est lisible par le compte des agents ; sans outil pour faire des appels web libres, un agent ne peut pas s’en servir, mais ce n’est pas une barrière.</li></ul>
 <h3 id="greffon">Le greffon Moodle « Dépôt PAPN »</h3>
 <p>Moodle sait poster dans un forum par service web, mais ne sait ni créer une page avec son contenu, ni importer des questions au format GIFT. Un petit greffon, <code>local_papn</code>, ajoute ces deux fonctions, et seulement elles. Il est appelé par le seul script de dépôt, jamais par un agent.</p>
 <p><a class="btn" href="assets/local_papn.zip" download>Télécharger le greffon (ZIP)</a> <a class="btn" href="https://github.com/JEDI-OpenLab/veille-agentique/tree/main/dispositif/moodle/local_papn">Le code et le mode d’emploi</a></p>
