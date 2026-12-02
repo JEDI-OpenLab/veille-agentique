@@ -594,5 +594,37 @@
    "commits a72e5fa, a8ff970"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-02-horaire",
+  "date": "2026-12-02",
+  "ordre": 6,
+  "titre": "La conception pédagogique passe à l’horaire du lundi",
+  "cellules": [
+   "conception"
+  ],
+  "natures": [
+   "décision",
+   "installation"
+  ],
+  "resume": "Après la première relecture humaine et le premier dépôt complet, l’atelier tournera chaque lundi à 14 h, le dépôt et la livraison à 16 h ; premier colis réel attendu le 7 décembre.",
+  "sections": [
+   [
+    "Ce qu’on change",
+    "Trois minuteurs : l’atelier le lundi à 14 h, sous le compte des agents ; le dépôt par script (bras A : annonce, page et test masqués) et la livraison par Passepartout (bras B : annonce seule), le lundi à 16 h. L’annonce part dès le dépôt, sans attendre que la page et le test soient rendus visibles. Les colis d’essai (S98, S99) ont été retirés de la boîte aux lettres pour que Passepartout ne les livre pas."
+   ],
+   [
+    "Ce qu’on attend",
+    "Le 7 décembre, le premier colis réel, tiré des billets de la semaine 49 : une page et un test masqués dans le cours, la même annonce dans les forums A et B, et la comparaison du code entre les deux bras. Un humain relit avant d’ouvrir."
+   ],
+   [
+    "Reste ouvert",
+    "La qualité des questions, à suivre colis après colis ; la comparaison A/B sur de vrais colis."
+   ]
+  ],
+  "preuves": [
+   "systemctl --user list-timers : papn-atelier, papn-livraison-b ; papn-depot (système)"
+  ],
+  "rectificatifs": []
  }
 ]
