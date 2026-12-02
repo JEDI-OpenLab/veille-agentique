@@ -6,16 +6,16 @@
 main>*{min-width:0}main{grid-template-columns:minmax(0,1fr);max-width:1180px;margin:auto;padding:24px 16px 60px;display:grid;gap:30px}h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.2;margin:0}h1{font-size:2rem}h2{font-size:1.4rem;margin-bottom:12px}
 header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;align-items:end}p{margin:0}.m{color:var(--m)}.p{font-size:.9rem}
 #etat{font-size:1.15rem}.alerte{background:var(--rs);border-left:3px solid var(--rouge);padding:12px 16px;border-radius:0 8px 8px 0}
-.equipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.trois{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:900px){.equipe{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.equipe{grid-template-columns:1fr}}.sante summary{cursor:pointer;min-height:32px}.sante ul{margin:8px 0 0;padding-left:1.2rem}.sante b::before{content:"";display:inline-block;width:.75em;height:.75em;border-radius:50%;margin-right:.5em;background:var(--c)}.info{background:var(--s);border-left:3px solid var(--ambre);padding:12px 16px}
+.equipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.trois{grid-template-columns:repeat(3,minmax(0,1fr))}.quatre{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:900px){.equipe{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.equipe{grid-template-columns:1fr}}.sante summary{cursor:pointer;min-height:32px}.sante ul{margin:8px 0 0;padding-left:1.2rem}.sante b::before{content:"";display:inline-block;width:.75em;height:.75em;border-radius:50%;margin-right:.5em;background:var(--c)}.info{background:var(--s);border-left:3px solid var(--ambre);padding:12px 16px}
 .ag{border:1px solid var(--l);border-top:5px solid var(--c);border-radius:8px;background:var(--s);padding:14px;display:grid;gap:6px;align-content:start;overflow-wrap:anywhere}.ag h3{font-size:1.3rem}
 .ag.travaille{background:var(--f);border-color:var(--c)}.ag .e{font-weight:600}.ag.travaille .e{color:var(--c)}.mod{font-size:.85rem;border-top:1px solid var(--l);padding-top:6px}.faux{color:var(--rouge);font-weight:600}
 .deux{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px}@media(max-width:800px){.deux{grid-template-columns:1fr}}
-ol{list-style:none;margin:0;padding:0}li.j{display:grid;grid-template-columns:5.5rem 1fr;padding:5px 0;border-top:1px solid var(--l)}time{color:var(--m);font-variant-numeric:tabular-nums}
+ol{list-style:none;margin:0;padding:0}li.j.faux{font-weight:400;color:var(--rouge)}li.j{display:grid;grid-template-columns:5.5rem 1fr;padding:5px 0;border-top:1px solid var(--l)}time{color:var(--m);font-variant-numeric:tabular-nums}
 .rev{border-left:3px solid var(--rouge);padding:4px 0 4px 14px;margin-bottom:14px;display:grid;gap:8px}.rev.ok{border-color:var(--vert)}
 table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px 10px 8px 0;border-top:1px solid var(--l);vertical-align:top}th{color:var(--m);font-weight:500;font-size:.9rem}.t{overflow-x:auto}
 .publie{color:var(--vert)}.abandon{color:var(--ambre)}.echec,.interrompu{color:var(--rouge)}.en_cours{color:var(--bleu)}a{color:var(--bleu);overflow-wrap:anywhere}
 </style></head><body><main>
-<header><div><h1>PAPN en direct</h1><p class="m">Pôle des Agents Pédagogiques Numériques</p></div><p class="m p" id="maj"></p></header>
+<header><div><h1>PAPN en direct</h1><p class="m">Pôle des Agents Pédagogiques Numériques : veille, administration, conception pédagogique</p></div><p class="m p" id="maj"></p></header>
 <details id="sante" class="sante" hidden><summary id="sante-t"></summary><ul id="sante-l"></ul></details>
 <p id="etat" aria-live="polite">Chargement…</p><div id="alerte" class="alerte" hidden></div><div id="info" class="info p" hidden></div>
 <section><h2>Équipe de veille</h2><div class="equipe" id="equipe"></div></section>
@@ -23,10 +23,33 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px 10px
 <section id="sujet"></section>
 <div class="deux"><section><h2>Les objections de Velma</h2><div id="revues"></div></section><section><h2>Le fil du passage</h2><ol id="journal"></ol></section></div>
 <section id="lettre"><h2>Les objections sur la lettre de la semaine</h2><div id="revuesr"></div></section>
+<section><h2>Cellule de conception pédagogique</h2><p id="etatc" style="margin-bottom:6px"></p><p id="apercu" style="margin-bottom:12px"></p><div class="equipe quatre" id="equipec"></div></section>
+<div class="deux"><section><h2>Les objections d’Hermione</h2><div id="revuesc"></div></section><section><h2>Le fil de l’atelier</h2><div id="refus" style="margin-bottom:10px"></div><ol id="journalc"></ol></section></div>
+<section><h2>Les derniers ateliers</h2><div class="t"><table><thead><tr><th>Date</th><th>Semaine</th><th>Issue</th><th>Colis ou motif</th><th>Questions</th><th>Versions</th></tr></thead><tbody id="histc"></tbody></table></div></section>
+<section><h2>Livraison dans Moodle : le test A/B</h2><p class="m p" style="margin-bottom:8px">La même annonce, livrée de deux façons : par un script sans IA dans le forum A, par Passepartout, un agent doté d’un seul outil, dans le forum B. Le code compare au caractère près ce que Passepartout a envoyé au colis.</p><div class="t"><table><thead><tr><th>Colis</th><th>Bras A, script</th><th>Bras B, Passepartout</th></tr></thead><tbody id="ab"></tbody></table></div></section>
 <section><h2>Les derniers passages</h2><div class="t"><table><thead><tr><th>Date</th><th>Issue</th><th>Billet ou motif</th><th>Versions</th></tr></thead><tbody id="hist"></tbody></table></div></section>
 </main><script>
 const A={nestor:['Nestor','Cherche','vert','vs'],moneypenny:['Moneypenny','Choisit','bleu','bs'],r2d2:['R2-D2','Vérifie','vert','vs'],watson:['Watson','Écrit','ambre','as'],velma:['Velma','Conteste','rouge','rs']};
 const B={alfred:['Alfred','Résume la semaine','ambre','as'],velma:['Velma','Conteste la lettre','rouge','rs'],hedwige:['Hedwige','Met en page','bleu','bs']};
+const C={minerva:['Minerva','Choisit pour le cours','bleu','bs'],keating:['Keating','Écrit la page et le test','ambre','as'],hermione:['Hermione','Conteste le cours','rouge','rs'],q:['Q','Met en page le cours','vert','vs']};
+const EC={pret:'Colis prêt',rien:'Rien retenu',echec:'Échec',interrompu:'Interrompu',en_cours:'En cours'},CL={pret:'publie',rien:'abandon',echec:'echec',interrompu:'interrompu',en_cours:'en_cours'};
+const base=()=>location.pathname.endsWith('/')?'':location.pathname+'/';
+const lien=(t,h)=>{const a=el('a','',t);a.href=h;a.target='_blank';a.rel='noopener';return a};
+function atelier(x,al,nf){const a=x.atelier||{agents:{},historique:[]},d=a.dernier;$('equipec').replaceChildren(...cartes(C,a.agents,al,nf));const p=[];
+ if(!d)p.push('Aucun atelier pour l’instant.');else if(d.etat=='en_cours')p.push((d.essai?'Essai':'Atelier')+' en cours, semaine '+d.semaine+(d.journal[0]?', depuis '+d.journal[0].h.slice(0,5):'')+'.');
+ else p.push('Dernier '+(d.essai?'essai':'atelier')+' le '+d.jour.slice(8,10)+'/'+d.jour.slice(5,7)+' à '+d.jour.slice(11)+', semaine '+d.semaine+' : '+EC[d.etat].toLowerCase()+(d.titre?', « '+d.titre+' »':'')+'.');
+ p.push(x.prochain_atelier?'Prochain : '+quand(x.prochain_atelier)+'.':'Aucun atelier programmé : les essais sont lancés à la main.');$('etatc').textContent=p.join(' ');
+ $('apercu').replaceChildren(...(d&&d.apercu?[lien('Ouvrir l’aperçu du colis : annonce, page et test',base()+'atelier/'+d.id+'/apercu.html')]:d&&d.bilan?[el('span','m',d.bilan)]:[]));
+ rev($('revuesc'),d?d.revues:[],'Pas encore de revue.');
+ $('refus').replaceChildren(...(d?d.refus:[]).map(r=>el('p','faux p',r.h.slice(0,5)+' · refusé par le code : '+r.t.replace(/^\S+ sortie refusée \S+ /,''))));
+ $('journalc').replaceChildren(...(d?d.journal:[]).map(j=>{const l=el('li','j'+(/refusée/.test(j.t)?' faux':''));l.append(el('time','',j.h),el('span','',j.t));return l}));
+ $('histc').replaceChildren(...[d,...a.historique].filter(Boolean).map(h=>{const r=el('tr'),c=el('td');if(h.apercu)c.append(lien(h.titre||'aperçu',base()+'atelier/'+h.id+'/apercu.html'));else{const b=h.bilan||'';c.textContent=b.length>240?b.slice(0,240)+'…':b;c.title=b}
+  r.append(el('td','',h.jour.slice(8,10)+'/'+h.jour.slice(5,7)+' '+h.jour.slice(11)),el('td','',h.semaine+(h.essai?' (essai)':'')),el('td',CL[h.etat],EC[h.etat]),c,el('td','',h.questions||''),el('td','',h.versions||''));return r}))}
+function ab(l){$('ab').replaceChildren(...(l.length?l:[null]).map(x=>{const r=el('tr');if(!x){const c=el('td','m','Aucune livraison pour l’instant.');c.colSpan=3;r.append(c);return r}const a=x.a,b=x.b;
+ const ta=x.variante?el('td','m','Même colis, voir plus haut'):el('td',a.etat=='poste'?'publie':a.etat=='refuse'?'echec':'m',{poste:'Posté'+(a.discussion?', discussion '+a.discussion:''),refuse:'Refusé',deja:'Déjà déposé',aucun:'Pas de trace'}[a.etat]);
+ const tb=el('td');tb.append(el('div',b.conforme?'publie':'echec',b.conforme?'Conforme':'Non conforme'),el('div','p m',[b.postes_reussis+' posté(s) sur '+b.tentatives_de_poste+' tentative(s)',b.refus?b.refus+' refus de l’outil':null,'sujet '+(b.sujet_identique?'identique':'modifié'),'message '+(b.message_identique?'identique':'modifié')].filter(x=>x!=null).join(' · ')));
+ const mo=Object.keys(b.modeles||{});if(mo.length)tb.append(el('div','p m','Modèle : '+mo.join(', ')));
+ r.append(el('td','',x.colis+(x.variante?' ('+x.variante+')':'')),ta,tb);return r}))}
 const E={publie:'Publié',abandon:'Rien publié',echec:'Échec',interrompu:'Interrompu',en_cours:'En cours',essai:'Essai réussi'};
 const $=i=>document.getElementById(i);function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 const jour=i=>i.slice(8,10)+'/'+i.slice(5,7)+' à '+i.slice(11).replace('h',' h ');
@@ -51,7 +74,7 @@ function voir(x){sante(x.surveillance);const d=x.dernier;$('maj').textContent='M
  const al=[],nf=[];$('equipe').replaceChildren(...cartes(A,d.agents,al,nf));
  const s=$('sujet');s.replaceChildren();if(d.titre||d.sujet){s.append(el('h2','',d.titre||d.sujet));s.append(el('p','m',[d.ressources+' ressource(s) nouvelle(s)',d.urls.length+' retenue(s)',d.extraits?d.extraits.ok+' extrait(s) retrouvé(s), '+d.extraits.ko+' écarté(s)':null,d.versions?d.versions+' version(s)':null].filter(Boolean).join(' · ')));
   d.urls.forEach(u=>{const p=el('p','p'),a=el('a','',u);a.href=u;a.rel='noreferrer noopener';a.target='_blank';p.append(a);s.append(p)})}else if(d.bilan)s.append(el('p','',d.bilan));
- rev($('revues'),d.revues,'Pas encore de revue.');recap(x,al,nf);
+ rev($('revues'),d.revues,'Pas encore de revue.');recap(x,al,nf);atelier(x,al,nf);ab(x.livraisons||[]);
  $('alerte').hidden=!al.length;$('alerte').textContent=al.length?'Bascule sur un modèle de secours. '+al.join(' ; ')+'.':'';$('info').hidden=!nf.length;$('info').textContent=nf.length?'Réglage changé depuis ce passage : '+nf.join(' ; ')+'.':'';
  $('journal').replaceChildren(...d.journal.map(j=>{const l=el('li','j');l.append(el('time','',j.h),el('span','',j.t));return l}));
  $('hist').replaceChildren(...x.historique.map(h=>{const r=el('tr');r.append(el('td','',jour(h.id)),el('td',h.etat,E[h.etat]),el('td','',h.titre||h.bilan||''),el('td','',h.versions||''));return r}))}

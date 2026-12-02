@@ -6,6 +6,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 DOS = Path(os.environ.get("PAPN_DOSSIERS", Path.home() / "laboratoire-veille/dossiers"))
 SEM = DOS.parent / "semaines"
+ATE, PASSE = DOS.parent / "atelier", DOS.parent / "passepartout"
 PROFILS = Path(os.environ.get("PAPN_PROFILS", Path.home() / ".hermes/profiles"))
 PORT = int(os.environ.get("PAPN_PORT", "8770"))
 PAGE = (Path(__file__).parent / "direct.html").read_bytes()
@@ -66,7 +67,7 @@ def revues(d):
     r = []
     for f in sorted(d.glob("revue-*.json")):
         x = lire(d, f.name, {}) or {}
-        r.append({"verdict": x.get("verdict"), "objections": [{k: str(o.get(k, ""))[:600] for k in ("gravite", "phrase", "probleme")} for o in x.get("objections", []) if isinstance(o, dict)]})
+        r.append({"verdict": x.get("verdict"), "objections": [{"gravite": str(o.get("gravite", ""))[:60], "phrase": str(o.get("phrase") or o.get("cible") or "")[:600], "probleme": str(o.get("probleme", ""))[:600]} for o in x.get("objections", []) if isinstance(o, dict)]})
     return r
 
 def service(*noms):
@@ -100,6 +101,50 @@ def recap():
             "agents": suivre(noms, l, jour.strftime("%Y-%m-%d ") + (l[0][0] if l else "00:00:00"), fin.strftime(f), marche), "revues": revues(d),
             "journal": [{"h": h, "t": re.sub(r" t_\w+$", "", t)} for h, t in l if not t.startswith("FIN")]}
 
+def tourne(script):
+    """Vrai si un processus exécute ce script (lecture de /proc, sans toucher à ses verrous)."""
+    for c in Path("/proc").glob("[0-9]*/cmdline"):
+        try:
+            if script.encode() in c.read_bytes(): return True
+        except OSError: pass
+    return False
+
+AT = re.compile(r"^20\d\d-S\d\d(-essai-\d{4}h\d\d)?$")
+def atelier():
+    """Dernier atelier de la cellule de conception, essais compris, et les précédents."""
+    noms = ["minerva", "keating", "hermione", "q"]
+    ds = sorted((d for d in ATE.glob("20*") if d.is_dir() and AT.match(d.name) and (d / "journal.txt").exists()), key=lambda d: (d / "journal.txt").stat().st_mtime, reverse=True) if ATE.exists() else []
+    def resume(d, marche=False):
+        b, c = (lire(d, "bilan.txt") or "").strip(), lire(d, "colis.json", {}) or {}
+        e = "pret" if c else "echec" if b.startswith("Échec") else "rien" if b else "en_cours" if marche else "interrompu"
+        j = datetime.fromtimestamp((d / "journal.txt").stat().st_mtime)
+        return {"id": d.name, "essai": "-essai-" in d.name, "semaine": d.name[:8], "jour": j.strftime("%Y-%m-%d %H:%M"), "etat": e, "titre": c.get("titre"),
+                "questions": c.get("questions"), "versions": c.get("versions") or len(list(d.glob("revue-*.json"))), "bilan": "" if c else b, "apercu": (d / "apercu.html").exists()}
+    if not ds: return {"dernier": None, "historique": [], "agents": {a: {"prevu": prevu(a), "reels": {}, "bascules": [], "fait": 0, "tache": None, "etat": "attend"} for a in noms}}
+    d = ds[0]; marche = not (lire(d, "bilan.txt") or "").strip() and tourne("atelier.py"); l = fil_brut(d); r = resume(d, marche)
+    jour = d.stat().st_ctime; deb = datetime.fromtimestamp(jour).strftime("%Y-%m-%d ") + (l[0][0] if l else "00:00:00")
+    fin = datetime.now() if marche else datetime.fromtimestamp((d / "journal.txt").stat().st_mtime)
+    r.update(agents=suivre(noms, l, deb, fin.strftime("%Y-%m-%d %H:%M:%S"), marche), revues=revues(d),
+             refus=[{"h": h, "t": t} for h, t in l if "refusée" in t], journal=[{"h": h, "t": re.sub(r" t_\w+$", "", t)} for h, t in l if not t.startswith("FIN")])
+    return {"dernier": r, "historique": [resume(x) for x in ds[1:12]], "agents": r["agents"]}
+
+cache_l = {"t": 0, "v": []}
+def livraisons():
+    """Test A/B : pour chaque colis, ce que le script (A, journal système) et Passepartout (B, verdict du code) ont fait."""
+    if time.time() - cache_l["t"] < 60: return cache_l["v"]
+    try: ja = subprocess.run(["journalctl", "-u", "papn-depot.service", "--since", "-60d", "-o", "cat", "--no-pager"], capture_output=True, text=True, timeout=5).stdout.splitlines()
+    except Exception: ja = []
+    v = []
+    for f in sorted((PASSE / "livres").glob("20*.json"), key=lambda f: f.stat().st_mtime, reverse=True)[:20] if (PASSE / "livres").exists() else []:
+        b = lire(f.parent, f.name, {}) or {}; colis = f.name.split(".")[0] + ".json"
+        a = next((x for x in reversed(ja) if colis in x), "")
+        m = re.search(r"discussion (\d+)", a)
+        ea = {"etat": "poste" if "posté" in a else "refuse" if "refusé" in a else "deja" if "déjà" in a else "aucun", "discussion": m.group(1) if m else None, "texte": a[20:300]}
+        reels = modeles("passepartout", str(b.get("debut", "")).replace("T", " "), str(b.get("fin", "")).replace("T", " ")) [0] if b.get("debut") else {}
+        v.append({"colis": f.name.split(".")[0], "variante": ".".join(f.name.split(".")[1:-1]), "a": ea,
+                  "b": {k: b.get(k) for k in ("conforme", "sujet_identique", "message_identique", "postes_reussis", "tentatives_de_poste", "debut", "fin", "statut")} | {"modeles": reels, "refus": len(b.get("refus") or [])}})
+    cache_l.update(t=time.time(), v=v); return v
+
 def dossier(d, detail=False, actif=None):
     lignes, jour = fil(d), d.name[:10]
     bilan = (lire(d, "bilan.txt") or "").strip()
@@ -129,22 +174,25 @@ cache = {"t": 0, "v": b"{}"}
 def etat():
     if time.time() - cache["t"] > 4:
         actif = service("office-veille.service", "office-essai.service"); ds = sorted((d for d in DOS.glob("*") if d.is_dir() and NOM.match(d.name)), reverse=True)[:40] if DOS.exists() else []
-        x = {"surveillance": lire(DOS.parent, "etat.json"), "maintenant": datetime.now().strftime("%H:%M:%S"), "actif": actif, "prochain": prochain("office-veille.timer"), "recap": recap(), "prochain_recap": prochain("papn-recap.timer"), "prochain_mail": prochain("papn-mail.timer", False), "dernier": dossier(ds[0], True, actif) if ds else None, "historique": [dossier(d) for d in ds]}
+        x = {"surveillance": lire(DOS.parent, "etat.json"), "maintenant": datetime.now().strftime("%H:%M:%S"), "actif": actif, "prochain": prochain("office-veille.timer"), "recap": recap(), "prochain_recap": prochain("papn-recap.timer"), "prochain_mail": prochain("papn-mail.timer", False), "atelier": atelier(), "prochain_atelier": prochain("papn-atelier.timer"), "livraisons": livraisons(), "dernier": dossier(ds[0], True, actif) if ds else None, "historique": [dossier(d) for d in ds]}
         if x["dernier"] and x["historique"]: x["historique"][0]["etat"] = x["dernier"]["etat"]
         cache.update(t=time.time(), v=json.dumps(x, ensure_ascii=False).encode())
     return cache["v"]
 
+CSP_APERCU = "default-src 'none'; style-src 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src https://cdnjs.cloudflare.com; base-uri 'none'; form-action 'none'"
 class H(BaseHTTPRequestHandler):
     def do_GET(self):
         p = self.path.split("?")[0].rstrip("/")
         try:
             if p.endswith("/api"): c, t = etat(), "application/json"
             elif p in ("", "/direct"): c, t = PAGE, "text/html"
+            elif (m := re.fullmatch(r"/atelier/([^/]+)/apercu\.html", p)) and AT.match(m.group(1)) and (ATE / m.group(1) / "apercu.html").is_file():
+                c, t = (ATE / m.group(1) / "apercu.html").read_bytes(), "text/html"
             else: return self.send_error(404)
         except Exception: return self.send_error(500)
         self.send_response(200)
         for k, v in {"Content-Type": t + "; charset=utf-8", "Content-Length": str(len(c)), "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY",
-                     "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'"}.items(): self.send_header(k, v)
+                     "Content-Security-Policy": CSP_APERCU if "/atelier/" in p else "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'"}.items(): self.send_header(k, v)
         self.end_headers(); self.wfile.write(c)
     def log_message(self, *a): pass
 
