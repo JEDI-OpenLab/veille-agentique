@@ -13,6 +13,7 @@ CRE, Université de Montréal | https://www.lecre.umontreal.ca/feed/ | 60
 Le Collimateur, UQAM | https://collimateur.uqam.ca/feed/ | 60
 Pédagogie, Université du Québec | https://pedagogie.uquebec.ca/rss.xml | 60
 Éduveille, IFÉ | https://eduveille.hypotheses.org/feed | 60
+JEDI OpenLab, carnet Hypothèses | https://jediopenlab.hypotheses.org/feed | 60
 Institut français de l'éducation | https://ife.ens-lyon.fr/rss.xml | 60
 Commission des titres d'ingénieur | https://www.cti-commission.fr/feed | 60
 Ministère de l'enseignement supérieur | https://www.enseignementsup-recherche.gouv.fr/fr/rss.xml | 60

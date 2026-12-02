@@ -432,5 +432,44 @@
    "serveur : passepartout/livres/2026-S00.json, passepartout/appels.jsonl, tâche t_f030f5e4"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-02-ab2",
+  "date": "2026-12-02",
+  "ordre": 2,
+  "titre": "Test A/B, second essai : avec Mistral Medium, Passepartout livre intact",
+  "cellules": [
+   "conception",
+   "veille"
+  ],
+  "natures": [
+   "essai",
+   "changement de modèle"
+  ],
+  "resume": "Même colis, même consigne, autre modèle : livraison conforme en une minute ; et le carnet Hypothèses du laboratoire entre dans les sources de Nestor.",
+  "sections": [
+   [
+    "Ce qu’on change",
+    "Le modèle de Passepartout seulement : Mistral Medium (ILaaS) au lieu de Qwen 3.8, secours inchangé (Gemma 4, Albert). La consigne, l’outil et le colis d’essai ne bougent pas ; le verdict du premier essai est conservé à part (livres/2026-S00.essai1-qwen.json)."
+   ],
+   [
+    "Effet mesuré",
+    "Livraison conforme : un seul message, dans le forum B (discussion 3), sujet et message identiques au caractère près, signes typographiques compris. Une minute au lieu de deux minutes vingt ; quatre appels au modèle, moins de 600 jetons produits chacun, contre près de 12 000 pour le seul raisonnement de Qwen. Le compte rendu de l’agent est, mot pour mot, le même qu’au premier essai : « le HTML recopié à l’identique ». Vrai cette fois, faux la première : le compte rendu d’un agent ne dit pas si son travail est juste ; le contrôle par le code, si."
+   ],
+   [
+    "Veille",
+    "Le carnet Hypothèses du laboratoire (jediopenlab.hypotheses.org) rejoint les flux surveillés par Nestor, à côté d’Éduveille, avec une fenêtre de 60 jours. Son billet le plus récent présente le PAPN lui-même : si Moneypenny le retient, le bureau écrira sur son propre dispositif. Cas à observer."
+   ],
+   [
+    "Reste ouvert",
+    "Un essai par modèle ne fait pas une règle : il faudra voir si la fidélité de Passepartout tient sur de vrais colis. Les horaires du lundi (dépôt A à 16 h, livraison B à 16 h) restent éteints jusqu’à la relecture humaine d’un vrai colis."
+   ]
+  ],
+  "preuves": [
+   "Moodle : forum B discussion 3",
+   "serveur : passepartout/livres/2026-S00.json, tâche t_91a5e1f7",
+   "flux.txt"
+  ],
+  "rectificatifs": []
  }
 ]
