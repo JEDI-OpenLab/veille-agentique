@@ -471,5 +471,47 @@
    "flux.txt"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-02-qcm",
+  "date": "2026-12-02",
+  "ordre": 3,
+  "titre": "Des questions plus exigeantes : le cahier des charges d’un enseignant, et un sixième essai",
+  "cellules": [
+   "conception"
+  ],
+  "natures": [
+   "consigne",
+   "contrôle",
+   "essai"
+  ],
+  "resume": "Keating et Hermione reprennent les règles d’un cahier des charges de QCM ; le code refuse les tests qui se devinent à leur forme. Essai 6 : nettement mieux, pas encore assez.",
+  "sections": [
+   [
+    "Ce qu’on constate",
+    "Aux cinq premiers essais, les tests se devinaient : distracteurs trop faciles, retours creux. Un enseignant de mathématiques nous a confié le cahier des charges qu’il suit pour ses QCM d’examen. Plusieurs de ses règles visent exactement ces défauts."
+   ],
+   [
+    "Ce qu’on change",
+    "Keating : chaque distracteur est faux pour une raison pédagogique qu’il nomme (idée reçue, notion voisine, généralisation abusive…), jamais par absurdité ni par un détail ajouté ; pas d’indice de forme ; un retour qui explique le raisonnement ; moins de questions plutôt qu’un distracteur inventé. Hermione : un test en cinq points pour chaque distracteur (plausible, erreur identifiable, faux dans ce contexte, impossible à défendre comme bonne réponse, faux pour l’idée testée), et un échec compte comme objection majeure. Le code refuse désormais une bonne réponse nettement plus longue que les distracteurs, un absolu (« toujours », « uniquement »…) porté par un distracteur seulement, un retour de moins de huit mots. Appliqués après coup aux colis des essais précédents, ces contrôles en auraient refusé presque toutes les questions. Ce qui ne se transpose pas, faute du même contexte : les quinze catégories, le format AMC, le barème, les réponses multiples."
+   ],
+   [
+    "Effet mesuré",
+    "Essai 6, semaine 49 (billets des 1er et 2 décembre), 27 minutes, colis « Classe inversée : concevoir des devoirs que l’IA ne peut pas court-circuiter », 5 questions, 2 versions. Le code a refusé la première version de Keating : une bonne réponse de 26 mots contre 10 au plus pour les distracteurs. Hermione a appliqué le test : un distracteur sans confusion identifiable, un « 30 minutes » de décor, une comparaison que les sources n’établissent pas. Les questions sont en situation et plusieurs distracteurs sont crédibles (« exiger un exercice plus complexe », « interdire l’IA », « un contrôle surprise noté »). Restent faibles, à notre lecture : un distracteur rendu faux par un adverbe (« sanctionné sévèrement »), des énoncés qui reprennent le mot de la bonne réponse (« productions de l’IA » / « solution IA »), des retours qui tournent en rond (« une activité différente »), un retour qui renvoie à l’auteur de l’étude. Et un défaut nouveau : des identifiants internes (« B2-A3 ») dans les retours que liraient les enseignants."
+   ],
+   [
+    "Ce qu’on change encore",
+    "Le code refuse maintenant tout identifiant interne dans un texte destiné aux enseignants : les affirmations se citent dans les références seulement."
+   ],
+   [
+    "Reste ouvert",
+    "Une longueur de retour ne garantit pas qu’il explique : ce contrôle-là reste à Hermione, et à la relecture humaine. Un essai 7 dira si le progrès tient. Les horaires restent éteints."
+   ]
+  ],
+  "preuves": [
+   "serveur : atelier/2026-S49-essai-0213h30",
+   "copie locale : atelier-essais/2026-S49-essai-0213h30"
+  ],
+  "rectificatifs": []
  }
 ]

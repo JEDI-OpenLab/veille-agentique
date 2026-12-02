@@ -100,6 +100,7 @@ ecrire("matiere.json", {"titre": c["titre"], "objectif": c["objectif"], "affirma
 
 # 3. Keating écrit, Hermione conteste : trois versions au plus.
 NUL = re.compile(r"toutes? (les|ces) (réponses|propositions)|aucune (des|de ces) (réponses|propositions)", re.I)
+ABSOLU = re.compile(r"\b(toujours|jamais|nécessairement|forcément|uniquement|exclusivement|systématiquement|en aucun cas|totalement)\b", re.I)
 def mots(t): return len(str(t).split())
 def bon_contenu(x):
     assert isinstance(x.get("titre"), str) and isinstance(x.get("annonce"), str), "titre et annonce attendus"
@@ -111,6 +112,9 @@ def bon_contenu(x):
     n = sum(mots(b["titre"]) + sum(mots(p) for p in b["paragraphes"] + b.get("points", [])) for b in bl)
     assert n <= 700, f"page : {n} mots, 700 au plus"
     assert 3 <= len(qs) <= 6, "3 à 6 questions"
+    vus = [x["titre"], x["annonce"]] + [s for b in bl for s in [b["titre"], *b["paragraphes"], *b.get("points", [])]] + [s for q in qs for s in [q.get("enonce", ""), *[str(p.get(k, "")) for p in q.get("propositions") or [] for k in ("texte", "retour")]]]
+    fuite = next((m.group(0) for s in vus if (m := re.search(r"\bB\d+-[A-Z]?\d+\b", str(s)))), None)
+    assert not fuite, f"l'identifiant interne « {fuite} » apparaît dans un texte que liront les enseignants : cite les affirmations dans refs seulement"
     for i, q in enumerate(qs, 1):
         pr = q.get("propositions") or []
         assert isinstance(q.get("enonce"), str) and 3 <= len(pr) <= 4, f"Q{i} : énoncé et 3 ou 4 propositions"
@@ -122,6 +126,11 @@ def bon_contenu(x):
         assert all(str(p.get("confusion", "")).strip() for p in pr if not p["correcte"]), f"Q{i} : chaque distracteur nomme la confusion visée"
         bonne = next(p["texte"] for p in pr if p["correcte"])
         assert not re.match(r"\s*(combien|en quelle année|qui a|quel(le)? est le nombre)", q["enonce"], re.I) and not re.match(r"\W*(\d[\d\s,.%]*|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix)\W*$", bonne, re.I), f"Q{i} : question de mémoire (chiffre, nom, date) ; une question de compréhension ou d'application est attendue"
+        b, autres = mots(bonne), [mots(p["texte"]) for p in pr if not p["correcte"]]
+        assert not (b > 1.5 * max(autres) and b - max(autres) >= 5), f"Q{i} : la bonne réponse ({b} mots) est nettement plus longue que les distracteurs ({max(autres)} au plus) : elle se repère à sa forme"
+        a = next((ABSOLU.search(p["texte"]).group(0) for p in pr if not p["correcte"] and ABSOLU.search(p["texte"])), None)
+        assert not (a and not ABSOLU.search(bonne)), f"Q{i} : seul un distracteur porte un absolu (« {a} ») : il le signale comme faux ; reformule sans absolu gratuit"
+        assert all(mots(p["retour"]) >= 8 for p in pr), f"Q{i} : un retour de moins de 8 mots n'explique pas le raisonnement"
     assert not re.search(r"https?://|www\.|<[a-z/]", json.dumps(x, ensure_ascii=False)), "ni lien ni balise : du texte seul"
 def bonne_revue(r): assert r.get("verdict") in ("accepte", "corriger", "rejete") and isinstance(r.get("objections"), list), "verdict et objections attendus"
 FORME = "JSON : {titre, annonce, blocs: [{titre, paragraphes: [..], points: [..] facultatif}], questions: [{enonce, refs: [identifiants], propositions: [{texte, correcte: bool, retour, confusion (pour un distracteur)}]}]}."
