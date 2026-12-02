@@ -160,4 +160,11 @@ for nom, titre in PAGES:
 ''')
 for nom, cible in ANCIENNES.items():
     (O / f"{nom}.html").write_text(f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={cible}"><link rel="canonical" href="{cible}"><title>Page déplacée</title></head><body><p>Cette page a été déplacée : <a href="{cible}">{cible}</a>.</p></body></html>\n')
+# Le greffon Moodle, en archive installable (dossier « papn »), reproductible : mêmes dates, même ordre.
+import zipfile
+G = DISPO / "moodle" / "local_papn"
+with zipfile.ZipFile(O / "assets" / "local_papn.zip", "w", zipfile.ZIP_DEFLATED) as z:
+    for f in sorted(x for x in G.rglob("*") if x.is_file() and not x.name.startswith(".")):
+        i = zipfile.ZipInfo("papn/" + f.relative_to(G).as_posix(), (2026, 1, 1, 0, 0, 0)); i.external_attr = 0o644 << 16; i.compress_type = zipfile.ZIP_DEFLATED
+        z.writestr(i, f.read_bytes())
 print(len(PAGES), "pages")
