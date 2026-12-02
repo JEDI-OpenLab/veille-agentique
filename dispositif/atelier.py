@@ -217,5 +217,5 @@ colis = {"semaine": SEM, "titre": contenu["titre"], "objectif": c["objectif"], "
 ecrire("colis.json", colis)
 BOITE = Path("/var/spool/papn-moodle")  # boîte aux lettres du test A/B : le script (bras A) et Passepartout (bras B) y prennent l'annonce
 if not ESSAI and BOITE.is_dir():
-    (BOITE / f"{SEM}.json").write_text(json.dumps({"semaine": SEM, "titre": contenu["titre"], "annonce_html": annonce}, ensure_ascii=False, indent=1)); log("annonce déposée dans la boîte aux lettres")
+    (BOITE / f"{SEM}.json").write_text(json.dumps({"semaine": SEM, "titre": contenu["titre"], "annonce_html": annonce, "page_html": (D / "page.html").read_text(), "gift": gift, "nom_test": "Testez-vous : " + contenu["titre"]}, ensure_ascii=False, indent=1)); log("annonce déposée dans la boîte aux lettres")
 fin(0, f"Colis prêt : « {contenu['titre']} », {len(contenu['questions'])} questions, {n} version(s). Rien n'est déposé dans Moodle.")
