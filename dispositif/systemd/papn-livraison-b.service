@@ -1,0 +1,9 @@
+[Unit]
+Description=PAPN : Passepartout livre l'annonce de l'atelier dans le forum B (bras B), le code verifie
+After=network-online.target hermes-gateway.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/laboratoire-veille
+ExecStart=/usr/bin/python3 %h/laboratoire-veille/moodle/livrer_b.py
+TimeoutStartSec=40min

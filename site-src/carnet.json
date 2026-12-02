@@ -391,5 +391,46 @@
    "commits 2792f65, b689ad8"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-02-ab",
+  "date": "2026-12-02",
+  "ordre": 1,
+  "titre": "Test A/B Moodle, premier essai : le script livre intact, l’agent livre abîmé et dit le contraire",
+  "cellules": [
+   "conception"
+  ],
+  "natures": [
+   "essai",
+   "installation"
+  ],
+  "resume": "Un même colis d’essai livré par un script (forum A) et par Passepartout (forum B) : le script le poste à l’identique en une seconde ; l’agent le poste en deux minutes et demie, accents remplacés par des codes, en affirmant l’avoir recopié à l’identique.",
+  "sections": [
+   [
+    "Ce qu’on installe",
+    "Les deux bras du test. Bras A : un script sans IA, sous un compte système à part, prend l’annonce dans une boîte aux lettres et la poste dans le forum A. Bras B : Passepartout, un nouvel agent (Qwen 3.8 sur ILaaS, secours Gemma 4 sur Albert) sans outil fichier, avec un seul outil, servi par MCP, qui détient le jeton, ne poste que dans le forum B et note chaque appel ; un script lui confie l’annonce puis compare, au caractère près, ce que l’outil a reçu au colis. La cellule de conception dépose désormais son annonce dans la boîte aux lettres. Aucun horaire n’est activé. La surveillance attend douze agents et prend les empreintes des scripts Moodle."
+   ],
+   [
+    "Ce qu’on règle en route",
+    "Trois blocages, tous muets, côté Moodle : « 403 Forbidden » sans message tant que les services web n’étaient pas activés au niveau du site ; un clic qui désactive REST au lieu de l’activer (l’icône bascule, et elle ne s’affiche pas) ; une liste de forums vide pour un compte étudiant, puis pour un compte obligé de changer son mot de passe. Les deux comptes sont maintenant enseignants non éditeurs, le même rôle pour les deux bras. Détails dans la page technique."
+   ],
+   [
+    "Ce qu’on constate",
+    "Le colis d’essai (« Essai de livraison PAPN : à ignorer ») contient exprès des signes fragiles : guillemets français, espaces insécables, apostrophe typographique, gras, italique. Bras A : posté à l’identique, discussion 1, en une seconde. Bras B : posté une seule fois et dans le bon forum, discussion 2, en deux minutes vingt ; l’outil a bien refusé, lors d’un contrôle préalable, un message vers le forum A. Mais le sujet et le message sont arrivés avec les lettres accentuées et les signes typographiques remplacés par leurs codes (« \\u00e0 » pour « à ») : c’est ce qui s’affiche dans le forum B. La tâche reçue par l’agent était correcte ; l’altération vient du modèle, qui a passé près de 12 000 jetons à raisonner sur une simple recopie. Son compte rendu affirme pourtant « le HTML recopié à l’identique ». Le contrôle par le code l’a vu ; le compte rendu de l’agent ne l’aurait pas dit."
+   ],
+   [
+    "Ce qu’on ne fait pas",
+    "On ne corrige pas le message du forum B : c’est la pièce à conviction de l’essai."
+   ],
+   [
+    "Reste ouvert",
+    "Faut-il refaire l’essai avec un autre modèle, ou donner à l’outil de quoi refuser un message qui ne correspond pas au colis ? Dans ce second cas, l’agent n’aurait plus rien à décider, et le bras B ne mesurerait plus grand-chose. Le jeton du bras B reste lisible par le compte des agents. Une relecture humaine d’un vrai colis est attendue avant d’activer l’horaire du lundi."
+   ]
+  ],
+  "preuves": [
+   "Moodle : forum A discussion 1, forum B discussion 2",
+   "serveur : passepartout/livres/2026-S00.json, passepartout/appels.jsonl, tâche t_f030f5e4"
+  ],
+  "rectificatifs": []
  }
 ]

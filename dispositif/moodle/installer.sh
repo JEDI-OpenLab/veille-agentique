@@ -54,5 +54,5 @@ systemctl daemon-reload
 echo "Test des jetons :"
 sudo -u papn-moodle python3 -I -c "import sys; sys.path.insert(0,'/opt/papn-moodle'); import moodle; c=moodle.charger('/etc/papn-moodle/depot.ini'); print('  bras A :', moodle.appel(c,'core_webservice_get_site_info')['username'], '|', [f['name'] for f in moodle.forums(c)])"
 sudo -u "$AGENTS" python3 -I -c "import sys; sys.path.insert(0,'$ICI'); import moodle; c=moodle.charger('$MAISON/.config/papn-passepartout/passepartout.ini'); print('  bras B :', moodle.appel(c,'core_webservice_get_site_info')['username'], '|', [f['name'] for f in moodle.forums(c)])"
-echo "Installe. Rien n'est poste, l'horaire n'est pas actif."
+echo "Installe. Rien n'est poste, aucun horaire n'est actif."
 echo "Verifier sans poster : sudo -u papn-moodle python3 -I /opt/papn-moodle/deposer.py --essai"

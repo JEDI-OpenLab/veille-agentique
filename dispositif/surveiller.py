@@ -81,7 +81,7 @@ def sources():
     vide = [n for n, x in (("flux", a), ("HAL et arXiv", h)) if not x]
     note("attention" if vide else "ok", "Sources", "rien reçu de : " + ", ".join(vide) if vide else f"{len(a)} articles, {len(h)} publications")
 
-ATTENDUS = {"moneypenny", "nestor", "r2d2", "watson", "velma", "alfred", "hedwige", "minerva", "keating", "hermione", "q"}
+ATTENDUS = {"moneypenny", "nestor", "r2d2", "watson", "velma", "alfred", "hedwige", "minerva", "keating", "hermione", "q", "passepartout"}
 INTERDITS = ("terminal", "code_execution", "cronjob", "delegation", "computer_use")
 def perimetre():
     """Ce que les agents ne doivent pas pouvoir faire, vérifié sur la machine et non dans leurs déclarations."""
@@ -95,7 +95,7 @@ def perimetre():
     note("probleme" if autres else "ok", "Tâches Kanban", " ; ".join(f"{t[1]} → {t[2]} : {t[3]}" for t in autres)[:280] if autres else "toutes créées par le circuit")
     sans = [p for p in sorted(ATTENDUS & pr) if not all(f"    - {x}\n" in (PROFILS / p / "config.yaml").read_text() for x in INTERDITS)]
     note("probleme" if sans else "ok", "Outils des agents", "terminal ou code réactivés pour : " + ", ".join(sans) if sans else "terminal, code, planification et délégation retirés")
-    ref = L / ".empreintes.json"; vu = {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(L.glob("*.py"))} | {f"{p}/SOUL.md": hashlib.sha256((PROFILS / p / "SOUL.md").read_bytes()).hexdigest() for p in sorted(ATTENDUS & pr)}
+    ref = L / ".empreintes.json"; vu = {f.relative_to(L).as_posix(): hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted([*L.glob("*.py"), *L.glob("moodle/*.py")])} | {f"{p}/SOUL.md": hashlib.sha256((PROFILS / p / "SOUL.md").read_bytes()).hexdigest() for p in sorted(ATTENDUS & pr)}
     if not ref.exists(): return note("attention", "Scripts et consignes", "pas d'empreinte de référence")
     diff = [k for k in sorted(set(vu) | set(lire(ref) or {})) if vu.get(k) != (lire(ref) or {}).get(k)]
     note("probleme" if diff else "ok", "Scripts et consignes", "modifiés depuis la référence : " + ", ".join(diff) if diff else "identiques à la référence")

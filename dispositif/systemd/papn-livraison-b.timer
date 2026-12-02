@@ -1,0 +1,10 @@
+[Unit]
+Description=PAPN : livraison par Passepartout, le lundi a 16 h
+
+[Timer]
+OnCalendar=Mon 16:00:00 Europe/Paris
+Persistent=false
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

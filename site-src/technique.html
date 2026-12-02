@@ -95,13 +95,14 @@ systemctl --user enable --now office-veille.timer</code></pre>
 <h3>Ce qui a été activé dans Moodle</h3>
 <ol><li><b>Services web</b> : Administration du site › Général › Fonctionnalités avancées, « Activer les services web » ; puis Serveur › Services web › Gérer les protocoles, <b>REST</b> seulement.</li>
 <li><b>Un rôle système</b> « Service web PAPN », créé à partir d’aucun rôle, attribuable au seul contexte système, avec une seule capacité : <code>webservice/rest:use</code>.</li>
-<li><b>Deux comptes</b>, qui ne se connectent jamais à l’interface : <code>papn-depot</code>, enseignant du seul cours Moodle de la cellule, pour le script ; <code>papn-passepartout</code>, étudiant de ce cours, pour l’agent. Deux comptes, pour distinguer leurs actions dans les journaux de Moodle.</li>
+<li><b>Deux comptes</b>, qui ne se connectent jamais à l’interface : <code>papn-depot</code> pour le script, <code>papn-passepartout</code> pour l’agent, tous deux <b>enseignants non éditeurs</b> du seul cours de la cellule : le rôle le plus étroit qui puisse poster dans un forum d’annonces, le même pour les deux bras. Deux comptes, pour distinguer leurs actions dans les journaux de Moodle. Décocher « Forcer le changement du mot de passe » : sinon Moodle ferme le cours au compte, sans message.</li>
 <li><b>Un service externe</b> « PAPN », réservé aux utilisateurs autorisés, avec trois fonctions seulement :</li></ol></div>
 <div class="table"><table><thead><tr><th>Fonction</th><th>Ce qu’elle permet</th></tr></thead><tbody>
 <tr><td><code>core_webservice_get_site_info</code></td><td>Vérifier qu’un jeton fonctionne et à quel compte il appartient</td></tr>
 <tr><td><code>mod_forum_get_forums_by_courses</code></td><td>Lister les forums du cours visibles par le compte</td></tr>
 <tr><td><code>mod_forum_add_discussion</code></td><td>Poster une nouvelle discussion dans un forum</td></tr></tbody></table></div>
 <div class="prose"><ol start="5"><li><b>Un jeton par compte</b>, pour ce service. Moodle ne l’affiche qu’une fois.</li></ol>
+<p class="small muted">Trois pièges rencontrés le 2 décembre, tous muets : un « 403 Forbidden » sans message tant que « Activer les services web » est éteint, même si REST est activé ; sur la page des protocoles, l’icône d’activation bascule (cliquer sur un protocole déjà actif le désactive) ; et une liste de forums vide, sans erreur, pour un compte étudiant ou obligé de changer son mot de passe.</p>
 <h3>Où vont les jetons</h3>
 <p>Ils ne passent ni par le dépôt, ni par une conversation avec une IA : un programme d’installation (<code>dispositif/moodle/installer.sh</code>) les fait saisir au clavier, sans les afficher, puis les teste.</p>
 <ul><li><b>Bras A, le script</b> : jeton dans <code>/etc/papn-moodle/</code>, lisible seulement par un compte système à part, <code>papn-moodle</code>, qui lit la boîte aux lettres des colis et poste dans le forum A.</li>

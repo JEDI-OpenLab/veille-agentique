@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Cellule de conception pédagogique, chaque semaine : des billets acceptés à une nouveauté de cours Moodle, pour des enseignants.
 Minerva choisit, Keating écrit la page et le test, Hermione conteste, Q met en page ; le code contrôle,
-écrit les questions au format GIFT, ajoute les sources et prépare le colis. Rien n'est déposé dans Moodle.
+écrit les questions au format GIFT, ajoute les sources et prépare le colis. Le code ne dépose rien dans Moodle : il laisse
+l'annonce dans la boîte aux lettres du test A/B, où le script de dépôt (bras A) et Passepartout (bras B) la prennent.
 Options : --semaine 2026-S48 (par défaut, la semaine précédente) ; --essai (dossier à part, rien de marqué comme livré)."""
 import fcntl, html, json, random, re, subprocess, sys, time
 from datetime import date, datetime, timedelta
@@ -205,4 +206,7 @@ quiz = "".join(f'<div class="card border-0 shadow-sm rounded mb-3"><div class="c
 colis = {"semaine": SEM, "titre": contenu["titre"], "objectif": c["objectif"], "versions": n, "questions": len(contenu["questions"]),
          "fichiers": {"annonce": "annonce.html", "page": "page.html", "questions": "questions.gift", "apercu": "apercu.html"}, "visible": True}
 ecrire("colis.json", colis)
+BOITE = Path("/var/spool/papn-moodle")  # boîte aux lettres du test A/B : le script (bras A) et Passepartout (bras B) y prennent l'annonce
+if not ESSAI and BOITE.is_dir():
+    (BOITE / f"{SEM}.json").write_text(json.dumps({"semaine": SEM, "titre": contenu["titre"], "annonce_html": annonce}, ensure_ascii=False, indent=1)); log("annonce déposée dans la boîte aux lettres")
 fin(0, f"Colis prêt : « {contenu['titre']} », {len(contenu['questions'])} questions, {n} version(s). Rien n'est déposé dans Moodle.")
