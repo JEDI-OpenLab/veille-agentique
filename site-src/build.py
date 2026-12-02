@@ -10,7 +10,7 @@ ANCIENNES = {"refaire": "technique.html#refaire", "protocole": "feuille-de-route
 DESC = "Veiller et contredire : une expérimentation pédagogique de veille par des agents d’IA, avec des modèles servis par ILaaS et Albert. JEDI-OpenLab, Centrale Lille."
 DISPO = S.parent / "dispositif"
 EQUIPE = [("nestor", "Nestor", "Cherche"), ("moneypenny", "Moneypenny", "Choisit"), ("r2d2", "R2-D2", "Vérifie"), ("watson", "Watson", "Écrit"), ("velma", "Velma", "Conteste"), ("alfred", "Alfred", "Résume la semaine"), ("hedwige", "Hedwige", "Met en page le courrier"),
-          ("minerva", "Minerva", "Choisit pour le cours"), ("keating", "Keating", "Écrit la page et le test"), ("hermione", "Hermione", "Conteste le cours"), ("q", "Q", "Met en page le cours")]
+          ("minerva", "Minerva", "Choisit pour le cours"), ("keating", "Keating", "Écrit la page et le test"), ("hermione", "Hermione", "Conteste le cours"), ("q", "Q", "Met en page le cours"), ("passepartout", "Passepartout", "Livre l’annonce, bras B")]
 
 def texte(n):
     """Texte d'un ordre de mission ; les parties calculées apparaissent entre ‹ ›."""
@@ -29,13 +29,16 @@ def consignes(page):
         if isinstance(n, ast.Call) and getattr(n.func, "id", "") == "tache":
             missions.setdefault(n.args[0].value, []).append((n.lineno, texte(n.args[1]), texte(n.args[2])))
     para = lambda t: "".join(f"<p>{html.escape(x)}</p>" for x in t.strip().splitlines() if x.strip())
-    blocs, communes = "", set()
-    for i, (cle, nom, verbe) in enumerate(EQUIPE):
-        propre, commun = (DISPO / "consignes" / f"{cle}.md").read_text().split("## Règles communes")
-        communes.add(commun.strip())
-        m = "".join(f"<h4>{html.escape(t)}</h4><div class=\"consigne mission\">{para(c)}</div>" for _, t, c in sorted(missions.get(cle, [])))
-        blocs += f'<section class="band{" alt" if i % 2 else ""}"><div class="wrap"><div class="prose"><h2 id="{cle}">{nom} <span class="muted">· {verbe}</span></h2><h3>Consignes permanentes</h3><div class="consigne">{para(propre)}</div><h3>Missions</h3>{m}</div></div></section>'
-    assert len(communes) == 1, "les règles communes diffèrent entre agents"
+    from collections import Counter
+    lus = [(cle, nom, verbe, *(DISPO / "consignes" / f"{cle}.md").read_text().split("## Règles communes")) for cle, nom, verbe in EQUIPE]
+    commune = Counter(c.strip() for *_, c in lus).most_common(1)[0][0]
+    liste = lambda t: "<ul>" + "".join(f"<li>{html.escape(x.removeprefix('- '))}</li>" for x in t.splitlines() if x.strip()) + "</ul>"
+    blocs = ""
+    for i, (cle, nom, verbe, propre, commun) in enumerate(lus):
+        m = "".join(f"<h4>{html.escape(t)}</h4><div class=\"consigne mission\">{para(c)}</div>" for _, t, c in sorted(missions.get(cle, []))) or "<p class=\"small muted\">Sa tâche est écrite par un autre script (voir les consignes permanentes).</p>"
+        adapte = "" if commun.strip() == commune else f"<h3>Règles communes, adaptées à son rôle</h3><div class=\"consigne\">{liste(commun.strip())}</div>"
+        blocs += f'<section class="band{" alt" if i % 2 else ""}"><div class="wrap"><div class="prose"><h2 id="{cle}">{nom} <span class="muted">· {verbe}</span></h2><h3>Consignes permanentes</h3><div class="consigne">{para(propre)}</div>{adapte}<h3>Missions</h3>{m}</div></div></section>'
+    communes = {commune}
     regles = "<ul>" + "".join(f"<li>{html.escape(x.removeprefix('- '))}</li>" for x in communes.pop().splitlines() if x.strip()) + "</ul>"
     sommaire = "".join(f'<a class="btn" href="#{c}">{n}</a>' for c, n, _ in EQUIPE)
     return page.replace("{{COMMUNES}}", regles).replace("{{AGENTS}}", blocs).replace("{{SOMMAIRE}}", sommaire)
