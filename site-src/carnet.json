@@ -513,5 +513,48 @@
    "copie locale : atelier-essais/2026-S49-essai-0213h30"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-02-essai7",
+  "date": "2026-12-02",
+  "ordre": 4,
+  "titre": "Essai 7 : le premier colis relu par un humain, dans Moodle",
+  "cellules": [
+   "conception"
+  ],
+  "natures": [
+   "essai",
+   "relecture humaine",
+   "outil"
+  ],
+  "resume": "Six questions importées à la main dans le cours Atelier PAPN et passées comme un enseignant : « crédible, à améliorer ». Deux comportements d’agents inattendus, et une page en direct qui suit enfin la conception.",
+  "sections": [
+   [
+    "Ce qu’on constate",
+    "Premier lancement : Minerva refuse de choisir. Elle est allée lire, de sa propre initiative, le dossier de l’essai 6 et ne veut pas « reprendre » une idée déjà traitée, alors que les essais ne comptent pas comme traités. Elle écarte aussi l’autre billet, à juste titre : il vise l’école primaire et ses deux autrices y défendent leur propre livre. Second lancement, sa tâche précisée : colis « Concevoir des exercices à domicile qui résistent à l’IA en classe inversée », 6 questions, 2 versions, 45 minutes. Le code a encore refusé une première version, bonne réponse repérable à sa longueur. Pendant sa revue, Hermione a écrit dans le dossier un fichier Python, qu’elle ne pouvait pas exécuter, puis l’a vidé avec la mention « à ignorer » : sans danger, mais inattendu."
+   ],
+   [
+    "Ce qu’on change",
+    "La tâche de Minerva dit désormais que semaine.json est sa seule matière, et que ce qui a déjà été traité y figure. La page « PAPN en direct » montre maintenant la cellule de conception (agents, objections d’Hermione, refus du code, fil de l’atelier, aperçu de chaque colis) et le test A/B de livraison."
+   ],
+   [
+    "Relecture humaine",
+    "Le colis a été importé dans Moodle comme le ferait un enseignant : la page collée dans une activité Page, les questions importées au format GIFT dans la banque du cours, puis réunies dans un test. Verdict du responsable du laboratoire : « crédible, à améliorer dans le futur ». Notre propre lecture relevait encore deux distracteurs presque identiques à la première question, et des retours qui renvoient à l’auteur de l’étude plutôt qu’au raisonnement."
+   ],
+   [
+    "Ce qu’on apprend de Moodle 5",
+    "L’import GIFT fonctionne et crée la catégorie indiquée dans le fichier. Chaque test a sa propre banque de questions, vide par défaut : il faut basculer sur la banque du cours pour retrouver les questions importées. Un second import ne remplace rien, il double les questions. Trois points dont le greffon devra tenir compte."
+   ],
+   [
+    "Reste ouvert",
+    "Améliorer encore les distracteurs et les retours, au fil des colis. Décider, avec cette première relecture, quand activer l’horaire du lundi. Le greffon qui créera la page et importera les questions."
+   ]
+  ],
+  "preuves": [
+   "serveur : atelier/2026-S49-essai-0214h00 (refus de Minerva), atelier/2026-S49-essai-0214h05",
+   "Moodle : cours Atelier PAPN, page et test de l’essai 7",
+   "commit b8ae527"
+  ],
+  "rectificatifs": []
  }
 ]
