@@ -44,11 +44,16 @@ def principal():
         greffon = conf.get("greffon", "non") == "oui"; section = int(conf.get("section", "1"))
         if "--essai" in sys.argv:
             log(f"{f.name} conforme ; serait posté dans « {cible['name']} »" + (f", page et test déposés masqués en section {section}" if greffon and c.get("page_html") else ", sans page ni test (greffon non activé ou colis sans page)")); continue
+        echecs = []
         if greffon and c.get("page_html"):
             for fonction, args in (("local_papn_creer_page", {"nom": c["titre"], "contenu": c["page_html"]}),
                                    ("local_papn_creer_test", {"nom": c.get("nom_test") or "Testez-vous : " + c["titre"], "gift": c.get("gift", "")})):
                 try: r = moodle.appel(conf, fonction, courseid=conf["cours"], section=section, semaine=c["semaine"], **args); log(f"{f.name} : {fonction} → {r}")
-                except Exception as e: log(f"{f.name} : {fonction} refusé : {e}")
+                except Exception as e:
+                    log(f"{f.name} : {fonction} refusé : {e}")
+                    if "déjà déposé" not in str(e): echecs.append(fonction)
+            if echecs:  # pas d'annonce pour une page ou un test absents ; le colis reste dans la boîte, à retenter
+                log(f"{f.name} : annonce retenue, colis laissé dans la boîte ({', '.join(echecs)} en échec)"); continue
         r = moodle.poster(conf, cible["id"], c["titre"], c["annonce_html"])
         (FAITS / f.name).write_text(json.dumps({"depose": datetime.now().isoformat(timespec="seconds"), "forum": cible["name"], "reponse": r}, ensure_ascii=False))
         log(f"{f.name} posté dans « {cible['name']} » : discussion {r.get('discussionid')}")
