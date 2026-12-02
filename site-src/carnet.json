@@ -556,5 +556,43 @@
    "commit b8ae527"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-02-greffon",
+  "date": "2026-12-02",
+  "ordre": 5,
+  "titre": "Le greffon Moodle : la page et le test déposés par le code, masqués",
+  "cellules": [
+   "conception"
+  ],
+  "natures": [
+   "outil",
+   "installation"
+  ],
+  "resume": "Un petit greffon permet au script de dépôt de créer la page et le test de la semaine, masqués, dans le seul cours de la cellule ; premier dépôt complet en une seconde, vérifié dans Moodle.",
+  "sections": [
+   [
+    "Ce qu’on constate",
+    "Les services web de Moodle savent poster dans un forum, pas créer une page ni importer des questions. L’import à la main de l’essai 7 a montré les pièges : la banque propre à chaque test, la catégorie, le doublon en cas de second import."
+   ],
+   [
+    "Ce qu’on change",
+    "Un greffon local, local_papn, écrit après lecture du code de Moodle 5.3 sur le serveur : deux fonctions, créer la page, créer le test (import GIFT dans la banque du cours, puis un test qui reprend toutes les questions, propositions mélangées, retour immédiat). Un seul cours et un seul compte autorisés, une capacité propre, tout créé masqué, une semaine déposée une seule fois, rien jamais modifié ni supprimé. Le script de dépôt (bras A) l’appelle avant de poster l’annonce ; l’atelier met désormais la page et les questions dans le colis."
+   ],
+   [
+    "Effet mesuré",
+    "Premier essai : refus du greffon, réglages vides (cours et compte). Il a révélé un défaut du script, qui avait posté l’annonce quand même et marqué le colis comme livré : corrigé, l’annonce est désormais retenue et le colis reste dans la boîte. Second essai, sur un colis fictif tiré de l’essai 7 (semaine « 2026-S98 ») : page, 6 questions et test créés, masqués, puis l’annonce postée, en une seconde. Vérifié dans Moodle par le responsable du laboratoire : tout est conforme."
+   ],
+   [
+    "Reste ouvert",
+    "Quand l’horaire du lundi sera actif, l’annonce partira alors que la page et le test sont encore masqués : faut-il attendre qu’un humain les rende visibles pour annoncer ? Les colis d’essai (S98, S99) restent dans le cours, à supprimer à la main."
+   ]
+  ],
+  "preuves": [
+   "journal du service papn-depot, 2 décembre 15 h 54 et 15 h 59",
+   "Moodle : activités 8 et 10, catégorie Conception PAPN/2026-S98",
+   "commits a72e5fa, a8ff970"
+  ],
+  "rectificatifs": []
  }
 ]
