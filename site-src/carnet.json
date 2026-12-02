@@ -659,5 +659,38 @@
    "page « Les cellules et le circuit », section #harnais"
   ],
   "rectificatifs": []
+ },
+ {
+  "id": "j-2026-12-02-redemarrage",
+  "date": "2026-12-02",
+  "ordre": 8,
+  "titre": "Redémarrage du serveur : tout repart seul",
+  "cellules": [
+   "veille",
+   "administrative",
+   "conception"
+  ],
+  "natures": [
+   "contrôle"
+  ],
+  "resume": "Après un redémarrage du serveur à 16 h 34, tous les services du PAPN sont repartis sans intervention ; seul le navigateur de l’écran du serveur avait perdu sa connexion au bureau 3D.",
+  "sections": [
+   [
+    "Ce qu’on constate",
+    "Après le redémarrage, le bureau 3D (Hermes Virtual Office) semblait ne plus s’afficher. Il tournait pourtant, deux minutes après le démarrage, et répondait normalement. Le navigateur de l’écran du serveur, en rouvrant ses onglets, avait perdu le mot de passe qui protège le bureau et la page en direct : il recevait un refus d’accès sans redemander le mot de passe."
+   ],
+   [
+    "Ce qu’on vérifie",
+    "Repartis seuls : Hermes et ses douze agents, le bureau 3D, la page en direct, Ghost, Moodle, la base de données, Apache, et les six minuteurs (veille, lettre, atelier, dépôt, livraison, surveillance)."
+   ],
+   [
+    "Ce qu’on change",
+    "Rien : il suffit de recharger la page et de ressaisir le mot de passe."
+   ]
+  ],
+  "preuves": [
+   "journal des services et du serveur web, 2 décembre 16 h 34-16 h 40"
+  ],
+  "rectificatifs": []
  }
 ]
